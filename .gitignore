@@ -23,3 +23,5 @@ Thumbs.db
 exchange_token.py
 *.env
 
+
+.playwright-mcp/
