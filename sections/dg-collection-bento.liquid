@@ -6,100 +6,136 @@
     </div>
   </div>
 
+  {% assign c_tumblers = collections['tumblers'] %}
+  {% assign c_mugs = collections['mugs'] %}
+  {% assign c_double = collections['double-glass'] %}
+  {% assign c_cocktails = collections['cocktail-glasses'] %}
+  {% assign c_espresso = collections['espresso-tea'] %}
+  {% assign c_wine = collections['wine-glasses'] %}
+  {% assign c_all = collections['all'] %}
+
   <div class="bento">
-    <!-- Tile 1: Fruit Club (Big) -->
-    <a class="era big" href="/collections/tumblers" style="--bg:#ef426f;--fg:#ffffff">
+    <!-- Tile 1: Tumbler Glasses (Big) -->
+    <a class="era big" href="{{ c_tumblers.url | default: '/collections/tumblers' }}" style="--bg:#ef426f;--fg:#ffffff">
       <div>
-        <b>Tumbler Glasses</b>
-        <p>Fluted, highball, and cold brew borosilicate tumblers.</p>
+        <b>{{ c_tumblers.title | default: 'Tumbler Glasses' }}</b>
+        <p>{{ c_tumblers.description | strip_html | truncatewords: 8 | default: 'Fluted, highball, and cold brew borosilicate tumblers.' }}</p>
       </div>
-      <span class="count">4 Designs</span>
+      <span class="count">{{ c_tumblers.all_products_count | default: 4 }} Designs</span>
       <div class="art">
-        <img src="{{ 'r3-r3tu113.webp' | asset_url }}" alt="Tumblers" width="160" height="200" loading="lazy" style="object-fit:contain">
+        {% if c_tumblers.image %}
+          <img src="{{ c_tumblers.image | image_url: width: 320 }}" alt="{{ c_tumblers.title | escape }}" width="160" height="200" loading="lazy" style="object-fit:contain">
+        {% elsif c_tumblers.products.first.featured_image %}
+          <img src="{{ c_tumblers.products.first.featured_image | image_url: width: 320 }}" alt="{{ c_tumblers.title | escape }}" width="160" height="200" loading="lazy" style="object-fit:contain">
+        {% else %}
+          <img src="{{ 'r3-r3tu113.webp' | asset_url }}" alt="Tumblers" width="160" height="200" loading="lazy" style="object-fit:contain">
+        {% endif %}
       </div>
     </a>
 
-    <!-- Tile 2: Heart Eyes -->
-    <a class="era" href="/collections/mugs" style="--bg:#ffe1e8;--fg:#0a0a0a">
+    <!-- Tile 2: Mugs & Cups -->
+    <a class="era" href="{{ c_mugs.url | default: '/collections/mugs' }}" style="--bg:#ffe1e8;--fg:#0a0a0a">
       <div>
-        <b>Mugs & Cups</b>
-        <p>Thermal shock resistant for boiling coffee & tea.</p>
+        <b>{{ c_mugs.title | default: 'Mugs & Cups' }}</b>
+        <p>{{ c_mugs.description | strip_html | truncatewords: 8 | default: 'Thermal shock resistant for boiling coffee & tea.' }}</p>
       </div>
-      <span class="count">8 Designs</span>
+      <span class="count">{{ c_mugs.all_products_count | default: 8 }} Designs</span>
       <div class="art">
-        <img src="{{ 'r3-r3tc117.webp' | asset_url }}" alt="Mugs" width="130" height="160" loading="lazy" style="object-fit:contain">
+        {% if c_mugs.image %}
+          <img src="{{ c_mugs.image | image_url: width: 260 }}" alt="{{ c_mugs.title | escape }}" width="130" height="160" loading="lazy" style="object-fit:contain">
+        {% elsif c_mugs.products.first.featured_image %}
+          <img src="{{ c_mugs.products.first.featured_image | image_url: width: 260 }}" alt="{{ c_mugs.title | escape }}" width="130" height="160" loading="lazy" style="object-fit:contain">
+        {% else %}
+          <img src="{{ 'r3-r3tc117.webp' | asset_url }}" alt="Mugs" width="130" height="160" loading="lazy" style="object-fit:contain">
+        {% endif %}
       </div>
     </a>
 
-    <!-- Tile 3: Golden Hour -->
-    <a class="era" href="/collections/double-glass" style="--bg:#eaef29;--fg:#0a0a0a">
+    <!-- Tile 3: Double Wall -->
+    <a class="era" href="{{ c_double.url | default: '/collections/double-glass' }}" style="--bg:#eaef29;--fg:#0a0a0a">
       <div>
-        <b>Double Wall</b>
-        <p>Insulated borosilicate keeps heat in and hands cool.</p>
+        <b>{{ c_double.title | default: 'Double Wall' }}</b>
+        <p>{{ c_double.description | strip_html | truncatewords: 8 | default: 'Insulated borosilicate keeps heat in and hands cool.' }}</p>
       </div>
-      <span class="count">4 Designs</span>
+      <span class="count">{{ c_double.all_products_count | default: 4 }} Designs</span>
       <div class="art">
-        <img src="{{ 'r3-r3dg107.webp' | asset_url }}" alt="Double Wall" width="130" height="160" loading="lazy" style="object-fit:contain">
+        {% if c_double.image %}
+          <img src="{{ c_double.image | image_url: width: 260 }}" alt="{{ c_double.title | escape }}" width="130" height="160" loading="lazy" style="object-fit:contain">
+        {% elsif c_double.products.first.featured_image %}
+          <img src="{{ c_double.products.first.featured_image | image_url: width: 260 }}" alt="{{ c_double.title | escape }}" width="130" height="160" loading="lazy" style="object-fit:contain">
+        {% else %}
+          <img src="{{ 'r3-r3dg107.webp' | asset_url }}" alt="Double Wall" width="130" height="160" loading="lazy" style="object-fit:contain">
+        {% endif %}
       </div>
     </a>
 
-    <!-- Tile 4: The Wobble (Wide) -->
-    <a class="era wide" href="/collections/cocktail-glasses" style="--bg:#2765fa;--fg:#ffffff">
+    <!-- Tile 4: Cocktail Coupes (Wide) -->
+    <a class="era wide" href="{{ c_cocktails.url | default: '/collections/cocktail-glasses' }}" style="--bg:#2765fa;--fg:#ffffff">
       <div>
-        <b>Cocktail Coupes</b>
-        <p>Wide rims, vintage cuts, and cocktail bar grade clarity.</p>
+        <b>{{ c_cocktails.title | default: 'Cocktail Coupes' }}</b>
+        <p>{{ c_cocktails.description | strip_html | truncatewords: 8 | default: 'Wide rims, vintage cuts, and cocktail bar grade clarity.' }}</p>
       </div>
-      <span class="count">8 Designs</span>
+      <span class="count">{{ c_cocktails.all_products_count | default: 8 }} Designs</span>
       <div class="art">
-        <img src="{{ 'r3-r3co240.webp' | asset_url }}" alt="Cocktail Coupes" width="160" height="200" loading="lazy" style="object-fit:contain">
+        {% if c_cocktails.image %}
+          <img src="{{ c_cocktails.image | image_url: width: 320 }}" alt="{{ c_cocktails.title | escape }}" width="160" height="200" loading="lazy" style="object-fit:contain">
+        {% elsif c_cocktails.products.first.featured_image %}
+          <img src="{{ c_cocktails.products.first.featured_image | image_url: width: 320 }}" alt="{{ c_cocktails.title | escape }}" width="160" height="200" loading="lazy" style="object-fit:contain">
+        {% else %}
+          <img src="{{ 'r3-r3co240.webp' | asset_url }}" alt="Cocktail Coupes" width="160" height="200" loading="lazy" style="object-fit:contain">
+        {% endif %}
       </div>
     </a>
 
-    <!-- Tile 5: Café Club -->
-    <a class="era" href="/collections/espresso-tea" style="--bg:#f2f1f0;--fg:#0a0a0a">
+    <!-- Tile 5: Espresso & Tea -->
+    <a class="era" href="{{ c_espresso.url | default: '/collections/espresso-tea' }}" style="--bg:#f2f1f0;--fg:#0a0a0a">
       <div>
-        <b>Espresso & Tea</b>
-        <p>Cortados, cappuccinos and slow morning sips.</p>
+        <b>{{ c_espresso.title | default: 'Espresso & Tea' }}</b>
+        <p>{{ c_espresso.description | strip_html | truncatewords: 8 | default: 'Cortados, cappuccinos and slow morning sips.' }}</p>
       </div>
-      <span class="count">8 Designs</span>
+      <span class="count">{{ c_espresso.all_products_count | default: 8 }} Designs</span>
       <div class="art">
-        <img src="{{ 'r3-r3tc127.webp' | asset_url }}" alt="Espresso & Tea" width="130" height="160" loading="lazy" style="object-fit:contain">
+        {% if c_espresso.image %}
+          <img src="{{ c_espresso.image | image_url: width: 260 }}" alt="{{ c_espresso.title | escape }}" width="130" height="160" loading="lazy" style="object-fit:contain">
+        {% elsif c_espresso.products.first.featured_image %}
+          <img src="{{ c_espresso.products.first.featured_image | image_url: width: 260 }}" alt="{{ c_espresso.title | escape }}" width="130" height="160" loading="lazy" style="object-fit:contain">
+        {% else %}
+          <img src="{{ 'r3-r3tc127.webp' | asset_url }}" alt="Espresso & Tea" width="130" height="160" loading="lazy" style="object-fit:contain">
+        {% endif %}
       </div>
     </a>
 
-    <!-- Tile 6: After Hours -->
-    <a class="era" href="/collections/wine-glasses" style="--bg:#0a0a0a;--fg:#ffffff">
+    <!-- Tile 6: Wine Glasses -->
+    <a class="era" href="{{ c_wine.url | default: '/collections/wine-glasses' }}" style="--bg:#0a0a0a;--fg:#ffffff">
       <div>
-        <b>Wine Glasses</b>
-        <p>Ultra-fine stems and balloon bowls for evening wine.</p>
+        <b>{{ c_wine.title | default: 'Wine Glasses' }}</b>
+        <p>{{ c_wine.description | strip_html | truncatewords: 8 | default: 'Ultra-fine stems and balloon bowls for evening wine.' }}</p>
       </div>
-      <span class="count">4 Designs</span>
+      <span class="count">{{ c_wine.all_products_count | default: 4 }} Designs</span>
       <div class="art">
-        <img src="{{ 'r3-r3wg237.webp' | asset_url }}" alt="Wine Glasses" width="130" height="160" loading="lazy" style="object-fit:contain">
+        {% if c_wine.image %}
+          <img src="{{ c_wine.image | image_url: width: 260 }}" alt="{{ c_wine.title | escape }}" width="130" height="160" loading="lazy" style="object-fit:contain">
+        {% elsif c_wine.products.first.featured_image %}
+          <img src="{{ c_wine.products.first.featured_image | image_url: width: 260 }}" alt="{{ c_wine.title | escape }}" width="130" height="160" loading="lazy" style="object-fit:contain">
+        {% else %}
+          <img src="{{ 'r3-r3wg237.webp' | asset_url }}" alt="Wine Glasses" width="130" height="160" loading="lazy" style="object-fit:contain">
+        {% endif %}
       </div>
     </a>
 
-    <!-- Tile 7: Y2K Bloom -->
-    <a class="era" href="/collections/all" style="--bg:#dfe8ff;--fg:#0a0a0a">
+    <!-- Tile 7: Shop All -->
+    <a class="era" href="{{ c_all.url | default: '/collections/all' }}" style="--bg:#dfe8ff;--fg:#0a0a0a">
       <div>
-        <b>Highball Glasses</b>
-        <p>Crystal clear 420ml glasses handcrafted in Agra furnace.</p>
+        <b>All Glassware</b>
+        <p>{{ c_all.description | strip_html | truncatewords: 8 | default: 'Direct from R3 Exports Agra furnace. 100% Borosilicate.' }}</p>
       </div>
-      <span class="count">4 Designs</span>
+      <span class="count">{{ c_all.all_products_count | default: 20 }} Designs</span>
       <div class="art">
-        <img src="{{ 'r3-r3tu128.webp' | asset_url }}" alt="Highball Glasses" width="130" height="160" loading="lazy" style="object-fit:contain">
-      </div>
-    </a>
-
-    <!-- Quiz CTA Tile -->
-    <a class="era" href="/pages/quiz" style="--bg:#ffffff;--fg:#0a0a0a;border-style:dashed">
-      <div>
-        <b>Can’t Decide?</b>
-        <p>Take the 30-second quiz and we’ll pick for you.</p>
-      </div>
-      <span class="count">3 Questions</span>
-      <div class="art" style="font:400 42px var(--f-display);color:var(--berry);display:flex;align-items:center;justify-content:center">
-        ?
+        {% if c_all.products.first.featured_image %}
+          <img src="{{ c_all.products.first.featured_image | image_url: width: 260 }}" alt="All Glassware" width="130" height="160" loading="lazy" style="object-fit:contain">
+        {% else %}
+          <img src="{{ 'r3-r3tu128.webp' | asset_url }}" alt="All Glassware" width="130" height="160" loading="lazy" style="object-fit:contain">
+        {% endif %}
       </div>
     </a>
   </div>

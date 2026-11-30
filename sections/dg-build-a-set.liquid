@@ -7,144 +7,85 @@
   </header>
 
   <div style="display:grid;grid-template-columns:1fr 340px;gap:32px;align-items:start" class="build-grid-wrap">
-    <!-- Left: Product Selection Grid -->
+    <!-- Left: Product Selection Grid (Dynamically loaded from Shopify Catalog) -->
+    {% assign set_col = collections[section.settings.set_collection] | default: collections['all'] %}
     <div class="grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px">
-      <!-- Item 1: R3TU113 -->
-      <article class="pcard bset-card" data-handle="r3-fluted-borosilicate-tumbler-glass-380ml-r3tu113" data-title="R3 Fluted Tumbler 380ml" data-img="{{ 'r3-r3tu113.webp' | asset_url }}" data-price="32">
-        <div class="pmedia" style="--bg:#f8fac4">
-          <span class="count-badge" style="display:none;position:absolute;top:10px;right:10px;background:var(--ink);color:#fff;border-radius:50%;width:26px;height:26px;font:700 12px var(--f-mono);display:none;align-items:center;justify-content:center">0</span>
-          <img src="{{ 'r3-r3tu113.webp' | asset_url }}" alt="R3 Fluted Tumbler" width="180" height="220" loading="lazy" style="object-fit:contain">
-        </div>
-        <div class="pinfo">
-          <b class="pname" style="font-size:15px">R3 Fluted Tumbler 380ml</b>
-          <span class="price">$32</span>
-          <button class="btn btn-lime sm bset-add-btn" type="button" style="margin-top:10px;width:100%">+ Add to Set</button>
-        </div>
-      </article>
-
-      <!-- Item 2: R3CO240 -->
-      <article class="pcard bset-card" data-handle="r3-vintage-borosilicate-cocktail-coupe-280ml-r3co240" data-title="R3 Cocktail Coupe 280ml" data-img="{{ 'r3-r3co240.webp' | asset_url }}" data-price="38">
-        <div class="pmedia" style="--bg:#dfe8ff">
-          <span class="count-badge" style="display:none;position:absolute;top:10px;right:10px;background:var(--ink);color:#fff;border-radius:50%;width:26px;height:26px;font:700 12px var(--f-mono);display:none;align-items:center;justify-content:center">0</span>
-          <img src="{{ 'r3-r3co240.webp' | asset_url }}" alt="R3 Cocktail Coupe" width="180" height="220" loading="lazy" style="object-fit:contain">
-        </div>
-        <div class="pinfo">
-          <b class="pname" style="font-size:15px">R3 Cocktail Coupe 280ml</b>
-          <span class="price">$38</span>
-          <button class="btn btn-lime sm bset-add-btn" type="button" style="margin-top:10px;width:100%">+ Add to Set</button>
-        </div>
-      </article>
-
-      <!-- Item 3: R3TC117 -->
-      <article class="pcard bset-card" data-handle="r3-classic-borosilicate-coffee-mug-350ml-r3tc117" data-title="R3 Coffee Mug 350ml" data-img="{{ 'r3-r3tc117.webp' | asset_url }}" data-price="28">
-        <div class="pmedia" style="--bg:#ffe1e8">
-          <span class="count-badge" style="display:none;position:absolute;top:10px;right:10px;background:var(--ink);color:#fff;border-radius:50%;width:26px;height:26px;font:700 12px var(--f-mono);display:none;align-items:center;justify-content:center">0</span>
-          <img src="{{ 'r3-r3tc117.webp' | asset_url }}" alt="R3 Coffee Mug" width="180" height="220" loading="lazy" style="object-fit:contain">
-        </div>
-        <div class="pinfo">
-          <b class="pname" style="font-size:15px">R3 Coffee Mug 350ml</b>
-          <span class="price">$28</span>
-          <button class="btn btn-lime sm bset-add-btn" type="button" style="margin-top:10px;width:100%">+ Add to Set</button>
-        </div>
-      </article>
-
-      <!-- Item 4: R3DG107 -->
-      <article class="pcard bset-card" data-handle="r3-insulated-double-wall-borosilicate-glass-270ml-r3dg107" data-title="R3 Double Wall 270ml" data-img="{{ 'r3-r3dg107.webp' | asset_url }}" data-price="34">
-        <div class="pmedia" style="--bg:#f8fac4">
-          <span class="count-badge" style="display:none;position:absolute;top:10px;right:10px;background:var(--ink);color:#fff;border-radius:50%;width:26px;height:26px;font:700 12px var(--f-mono);display:none;align-items:center;justify-content:center">0</span>
-          <img src="{{ 'r3-r3dg107.webp' | asset_url }}" alt="R3 Double Wall" width="180" height="220" loading="lazy" style="object-fit:contain">
-        </div>
-        <div class="pinfo">
-          <b class="pname" style="font-size:15px">R3 Double Wall 270ml</b>
-          <span class="price">$34</span>
-          <button class="btn btn-lime sm bset-add-btn" type="button" style="margin-top:10px;width:100%">+ Add to Set</button>
-        </div>
-      </article>
-
-      <!-- Item 5: R3WG237 -->
-      <article class="pcard bset-card" data-handle="r3-stemmed-borosilicate-wine-glass-360ml-r3wg237" data-title="R3 Stemmed Wine Glass" data-img="{{ 'r3-r3wg237.webp' | asset_url }}" data-price="38">
-        <div class="pmedia" style="--bg:#dfe8ff">
-          <span class="count-badge" style="display:none;position:absolute;top:10px;right:10px;background:var(--ink);color:#fff;border-radius:50%;width:26px;height:26px;font:700 12px var(--f-mono);display:none;align-items:center;justify-content:center">0</span>
-          <img src="{{ 'r3-r3wg237.webp' | asset_url }}" alt="R3 Stemmed Wine Glass" width="180" height="220" loading="lazy" style="object-fit:contain">
-        </div>
-        <div class="pinfo">
-          <b class="pname" style="font-size:15px">R3 Stemmed Wine Glass</b>
-          <span class="price">$38</span>
-          <button class="btn btn-lime sm bset-add-btn" type="button" style="margin-top:10px;width:100%">+ Add to Set</button>
-        </div>
-      </article>
-
-      <!-- Item 6: R3TU128 -->
-      <article class="pcard bset-card" data-handle="r3-highball-borosilicate-tumbler-glass-420ml-r3tu128" data-title="R3 Highball Tumbler 420ml" data-img="{{ 'r3-r3tu128.webp' | asset_url }}" data-price="26">
-        <div class="pmedia" style="--bg:#dfe8ff">
-          <span class="count-badge" style="display:none;position:absolute;top:10px;right:10px;background:var(--ink);color:#fff;border-radius:50%;width:26px;height:26px;font:700 12px var(--f-mono);display:none;align-items:center;justify-content:center">0</span>
-          <img src="{{ 'r3-r3tu128.webp' | asset_url }}" alt="R3 Highball Tumbler" width="180" height="220" loading="lazy" style="object-fit:contain">
-        </div>
-        <div class="pinfo">
-          <b class="pname" style="font-size:15px">R3 Highball Tumbler 420ml</b>
-          <span class="price">$26</span>
-          <button class="btn btn-lime sm bset-add-btn" type="button" style="margin-top:10px;width:100%">+ Add to Set</button>
-        </div>
-      </article>
+      {% for product in set_col.products limit: 16 %}
+        {% assign featured_variant = product.selected_or_first_available_variant %}
+        {% assign prod_price = product.price | divided_by: 100.0 | round %}
+        <article class="pcard bset-card" data-handle="{{ product.handle }}" data-variant-id="{{ featured_variant.id }}" data-title="{{ product.title | escape }}" data-img="{% if product.featured_image %}{{ product.featured_image | image_url: width: 360 }}{% else %}{{ 'r3-r3tu113.webp' | asset_url }}{% endif %}" data-price="{{ prod_price }}">
+          <div class="pmedia" style="--bg:{% cycle '#f8fac4', '#dfe8ff', '#ffe1e8', '#f2f1f0' %}">
+            <span class="count-badge" style="display:none;position:absolute;top:10px;right:10px;background:var(--ink);color:#fff;border-radius:50%;width:26px;height:26px;font:700 12px var(--f-mono);align-items:center;justify-content:center">0</span>
+            {% if product.featured_image %}
+              <img src="{{ product.featured_image | image_url: width: 320 }}" alt="{{ product.title | escape }}" width="180" height="220" loading="lazy" style="object-fit:contain">
+            {% else %}
+              <img src="{{ 'r3-r3tu113.webp' | asset_url }}" alt="{{ product.title | escape }}" width="180" height="220" loading="lazy" style="object-fit:contain">
+            {% endif %}
+          </div>
+          <div class="pinfo">
+            <b class="pname" style="font-size:15px">{{ product.title }}</b>
+            <span class="price">${{ prod_price }}</span>
+            <button class="btn btn-lime sm bset-add-btn" type="button" style="margin-top:10px;width:100%">+ Add to Set</button>
+          </div>
+        </article>
+      {% endfor %}
     </div>
 
-    <!-- Right: Sticky 4-Slot Tray -->
-    <div class="tray" style="position:sticky;top:90px;background:#fff;border:2px solid var(--ink);border-radius:var(--r);box-shadow:var(--sh);padding:20px">
-      <h3 style="font:700 18px var(--f-head);margin-bottom:12px">Your 4-Glass Set</h3>
-      
-      <!-- 4 Slot Grid -->
-      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:20px">
-        <div class="slot" id="slot-0" style="aspect-ratio:1;border:2px dashed var(--ink);border-radius:var(--r);display:flex;align-items:center;justify-content:center;position:relative;background:var(--cloud)">
+    <!-- Right: Sticky Bundle Tray -->
+    <aside style="position:sticky;top:90px;background:#fff;border:2px solid var(--ink);border-radius:var(--r);box-shadow:var(--sh);padding:20px;box-sizing:border-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;border-bottom:1.5px solid var(--hair);padding-bottom:10px">
+        <h3 style="font:700 18px var(--f-head);margin:0">Your Custom Set</h3>
+        <span class="badge b-lime" id="bsetCountBadge">0 / 4 Selected</span>
+      </div>
+
+      <!-- 4 Item Slots -->
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px" id="bsetSlots">
+        <div class="bset-slot" data-slot="1" style="height:86px;border:2px dashed var(--rule);border-radius:var(--r);display:grid;place-items:center;background:var(--cloud);position:relative">
           <span style="font-size:24px;color:var(--muted)">+</span>
         </div>
-        <div class="slot" id="slot-1" style="aspect-ratio:1;border:2px dashed var(--ink);border-radius:var(--r);display:flex;align-items:center;justify-content:center;position:relative;background:var(--cloud)">
+        <div class="bset-slot" data-slot="2" style="height:86px;border:2px dashed var(--rule);border-radius:var(--r);display:grid;place-items:center;background:var(--cloud);position:relative">
           <span style="font-size:24px;color:var(--muted)">+</span>
         </div>
-        <div class="slot" id="slot-2" style="aspect-ratio:1;border:2px dashed var(--ink);border-radius:var(--r);display:flex;align-items:center;justify-content:center;position:relative;background:var(--cloud)">
+        <div class="bset-slot" data-slot="3" style="height:86px;border:2px dashed var(--rule);border-radius:var(--r);display:grid;place-items:center;background:var(--cloud);position:relative">
           <span style="font-size:24px;color:var(--muted)">+</span>
         </div>
-        <div class="slot" id="slot-3" style="aspect-ratio:1;border:2px dashed var(--ink);border-radius:var(--r);display:flex;align-items:center;justify-content:center;position:relative;background:var(--cloud)">
+        <div class="bset-slot" data-slot="4" style="height:86px;border:2px dashed var(--rule);border-radius:var(--r);display:grid;place-items:center;background:var(--cloud);position:relative">
           <span style="font-size:24px;color:var(--muted)">+</span>
         </div>
       </div>
 
-      <!-- Pricing Summary -->
-      <div style="border-top:2px solid var(--ink);padding-top:16px;margin-bottom:16px">
-        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px">
-          <span style="font-size:14px;color:var(--muted)">Original Total:</span>
-          <s class="mono" id="bsetOriginalPrice" style="color:var(--muted);font-size:15px">$0</s>
+      <!-- Price & Bundle Value Breakdown -->
+      <div style="background:var(--cloud);border:1.5px solid var(--ink);border-radius:var(--r);padding:12px;margin-bottom:16px">
+        <div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:13px">
+          <span>Individual Value:</span>
+          <span class="strike" id="bsetOriginalPrice" style="color:var(--muted);text-decoration:line-through">$0</span>
         </div>
-        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px">
-          <span style="font:700 16px var(--f-head)">Bundle Price:</span>
-          <span class="price" id="bsetFinalPrice" style="font-size:24px;font-weight:700">$99</span>
+        <div style="display:flex;justify-content:space-between;align-items:center;font-weight:700">
+          <span style="font-size:15px">Bundle Price:</span>
+          <span style="font-size:22px;color:var(--ink)" class="mono" id="bsetBundlePrice">$99</span>
         </div>
-        <div id="bsetSaveBadge" class="badge b-pink" style="display:none;position:static;font-size:12px;margin-bottom:12px">You save $45</div>
-        <p id="bsetStatusText" style="font-size:13px;color:var(--muted)">Pick 4 glasses to unlock the $99 price</p>
+        <span class="badge b-pink" id="bsetSaveBadge" style="display:none;margin-top:6px;width:100%;text-align:center;box-sizing:border-box">You save $0</span>
       </div>
 
-      <button class="btn btn-blue full" id="bsetSubmitBtn" type="button" disabled style="min-height:50px">Add Set to Bag</button>
-    </div>
+      <p id="bsetStatusText" style="font-size:13px;color:var(--muted);text-align:center;margin-bottom:14px">Pick 4 glasses to unlock the $99 set pricing.</p>
+
+      <button class="btn btn-blue full" id="bsetSubmitBtn" type="button" disabled style="min-height:50px;font-size:16px;cursor:pointer">Add 4 Glasses To Bag · $99</button>
+    </aside>
   </div>
 </section>
 
 <script>
 document.addEventListener('DOMContentLoaded', function() {
-  const slots = [
-    document.getElementById('slot-0'),
-    document.getElementById('slot-1'),
-    document.getElementById('slot-2'),
-    document.getElementById('slot-3')
-  ];
+  const selectedItems = [];
+  const slots = document.querySelectorAll('.bset-slot');
+  const countBadge = document.getElementById('bsetCountBadge');
   const origPriceEl = document.getElementById('bsetOriginalPrice');
   const saveBadge = document.getElementById('bsetSaveBadge');
   const statusText = document.getElementById('bsetStatusText');
   const submitBtn = document.getElementById('bsetSubmitBtn');
-  const addedDrawer = document.getElementById('dgAddedDrawer');
-  const scrim = document.getElementById('dgScrim');
-
-  let selectedItems = [];
 
   function updateTray() {
+    countBadge.textContent = `${selectedItems.length} / 4 Selected`;
     let sum = 0;
     const counts = {};
 
@@ -204,6 +145,7 @@ document.addEventListener('DOMContentLoaded', function() {
       const card = btn.closest('.bset-card');
       selectedItems.push({
         handle: card.dataset.handle,
+        variantId: card.dataset.variantId,
         title: card.dataset.title,
         img: card.dataset.img,
         price: parseFloat(card.dataset.price)
@@ -221,10 +163,43 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   });
 
+  // Send real items to Shopify /cart/add.js
   if (submitBtn) {
     submitBtn.addEventListener('click', function() {
-      if (addedDrawer) addedDrawer.classList.add('open');
-      if (scrim) scrim.classList.add('open');
+      if (selectedItems.length !== 4) return;
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Adding Set to Bag...';
+
+      const itemsPayload = selectedItems.map(item => ({
+        id: item.variantId,
+        quantity: 1,
+        properties: {
+          '_bundle': 'Build A Set (Any 4 For $99)'
+        }
+      }));
+
+      fetch('/cart/add.js', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({ items: itemsPayload })
+      })
+      .then(res => res.json())
+      .then(() => {
+        submitBtn.disabled = false;
+        submitBtn.textContent = '✓ Set Added to Bag';
+        if (window.dgRefreshCart) {
+          window.dgRefreshCart(true, 'Custom 4-Glass Set ($99)');
+        }
+      })
+      .catch(err => {
+        console.error('Error adding bundle set:', err);
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Add 4 Glasses To Bag · $99';
+        alert('Could not add bundle set. Please try again.');
+      });
     });
   }
 });
@@ -233,7 +208,13 @@ document.addEventListener('DOMContentLoaded', function() {
 {% schema %}
 {
   "name": "DG Build A Set Page",
-  "settings": [],
+  "settings": [
+    {
+      "type": "collection",
+      "id": "set_collection",
+      "label": "Set Products Collection"
+    }
+  ],
   "presets": [
     {
       "name": "DG Build A Set Page"

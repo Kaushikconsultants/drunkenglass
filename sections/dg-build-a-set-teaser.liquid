@@ -7,20 +7,18 @@
       <a class="btn btn-ink" href="/pages/build-a-set">Start Building Your Set</a>
     </div>
 
-    <!-- 4 Slot Visual Preview -->
+    <!-- 4 Slot Visual Preview (Dynamically loaded from Shopify Catalog) -->
     <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px">
-      <div style="background:#fff;border:2px dashed var(--ink);border-radius:var(--r);aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;text-align:center">
-        <img src="{{ 'r3-r3co240.webp' | asset_url }}" alt="Glass 1" width="70" height="90" style="margin-bottom:6px;object-fit:contain">
-        <span class="mono" style="font-size:12px;font-weight:700">Coupe</span>
-      </div>
-      <div style="background:#fff;border:2px dashed var(--ink);border-radius:var(--r);aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;text-align:center">
-        <img src="{{ 'r3-r3tu113.webp' | asset_url }}" alt="Glass 2" width="70" height="90" style="margin-bottom:6px;object-fit:contain">
-        <span class="mono" style="font-size:12px;font-weight:700">Tumbler</span>
-      </div>
-      <div style="background:#fff;border:2px dashed var(--ink);border-radius:var(--r);aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;text-align:center">
-        <img src="{{ 'r3-r3tc117.webp' | asset_url }}" alt="Glass 3" width="70" height="90" style="margin-bottom:6px;object-fit:contain">
-        <span class="mono" style="font-size:12px;font-weight:700">Mug</span>
-      </div>
+      {% for prod in collections['all'].products limit: 3 %}
+        <div style="background:#fff;border:2px dashed var(--ink);border-radius:var(--r);aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;text-align:center">
+          {% if prod.featured_image %}
+            <img src="{{ prod.featured_image | image_url: width: 140 }}" alt="{{ prod.title | escape }}" width="70" height="90" style="margin-bottom:6px;object-fit:contain">
+          {% else %}
+            <img src="{{ 'r3-r3co240.webp' | asset_url }}" alt="Glass" width="70" height="90" style="margin-bottom:6px;object-fit:contain">
+          {% endif %}
+          <span class="mono" style="font-size:12px;font-weight:700">{{ prod.type | default: 'Glass' }}</span>
+        </div>
+      {% endfor %}
       <div style="background:#fff;border:2px dashed var(--ink);border-radius:var(--r);aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;text-align:center">
         <span style="font:400 32px var(--f-display);color:var(--blue)">+</span>
         <span class="mono" style="font-size:12px;font-weight:700">Glass 4</span>

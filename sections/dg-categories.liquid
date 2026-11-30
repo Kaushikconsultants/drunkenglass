@@ -7,66 +7,41 @@
     <a class="link" href="/collections/all">See All Glasses</a>
   </div>
 
+  {% assign cat_handles = "tumblers,mugs,double-glass,cocktail-glasses,wine-glasses" | split: "," %}
+  {% assign cat_colors = "#f8fac4,#ffe1e8,#f2f1f0,#dfe8ff,#eaef29" | split: "," %}
+
   <div class="cats">
-    <a class="cat" href="/collections/tumblers" style="--bg:#f8fac4">
-      <div class="art">
-        <img src="{{ 'r3-r3tu113.webp' | asset_url }}" alt="Tumblers" width="130" height="160" loading="lazy" style="object-fit:contain;max-height:160px">
-      </div>
-      <div class="lab">
-        <b>Tumblers</b>
-        <small>Iced coffee, cold brew, highball</small>
-        <br>
-        <span class="price">From $26</span>
-      </div>
-    </a>
+    {% for handle in cat_handles %}
+      {% assign col = collections[handle] %}
+      {% if col != blank %}
+        {% assign min_price = 999 %}
+        {% for p in col.products %}
+          {% assign p_dollars = p.price | divided_by: 100.0 | round %}
+          {% if p_dollars < min_price %}
+            {% assign min_price = p_dollars %}
+          {% endif %}
+        {% endfor %}
+        {% if min_price == 999 %}{% assign min_price = 24 %}{% endif %}
 
-    <a class="cat" href="/collections/mugs" style="--bg:#ffe1e8">
-      <div class="art">
-        <img src="{{ 'r3-r3tc117.webp' | asset_url }}" alt="Mugs" width="130" height="160" loading="lazy" style="object-fit:contain;max-height:160px">
-      </div>
-      <div class="lab">
-        <b>Mugs & Cups</b>
-        <small>Boiling espresso and chai safe</small>
-        <br>
-        <span class="price">From $24</span>
-      </div>
-    </a>
-
-    <a class="cat" href="/collections/double-glass" style="--bg:#f2f1f0">
-      <div class="art">
-        <img src="{{ 'r3-r3dg107.webp' | asset_url }}" alt="Double Wall Glasses" width="130" height="160" loading="lazy" style="object-fit:contain;max-height:160px">
-      </div>
-      <div class="lab">
-        <b>Double Wall</b>
-        <small>Thermal insulated, cool to touch</small>
-        <br>
-        <span class="price">From $32</span>
-      </div>
-    </a>
-
-    <a class="cat" href="/collections/cocktail-glasses" style="--bg:#dfe8ff">
-      <div class="art">
-        <img src="{{ 'r3-r3co240.webp' | asset_url }}" alt="Cocktail Glasses" width="130" height="160" loading="lazy" style="object-fit:contain;max-height:160px">
-      </div>
-      <div class="lab">
-        <b>Cocktail Coupes</b>
-        <small>Martini, coupe, bar craft</small>
-        <br>
-        <span class="price">From $34</span>
-      </div>
-    </a>
-
-    <a class="cat" href="/collections/wine-glasses" style="--bg:#eaef29">
-      <div class="art">
-        <img src="{{ 'r3-r3wg237.webp' | asset_url }}" alt="Wine Glasses" width="130" height="160" loading="lazy" style="object-fit:contain;max-height:160px">
-      </div>
-      <div class="lab">
-        <b>Wine Glasses</b>
-        <small>Ultra fine stems & balloons</small>
-        <br>
-        <span class="price">From $34</span>
-      </div>
-    </a>
+        <a class="cat" href="{{ col.url }}" style="--bg:{{ cat_colors[forloop.index0] }}">
+          <div class="art">
+            {% if col.image %}
+              <img src="{{ col.image | image_url: width: 260 }}" alt="{{ col.title | escape }}" width="130" height="160" loading="lazy" style="object-fit:contain;max-height:160px">
+            {% elsif col.products.first.featured_image %}
+              <img src="{{ col.products.first.featured_image | image_url: width: 260 }}" alt="{{ col.title | escape }}" width="130" height="160" loading="lazy" style="object-fit:contain;max-height:160px">
+            {% else %}
+              <img src="{{ 'r3-r3tu113.webp' | asset_url }}" alt="{{ col.title | escape }}" width="130" height="160" loading="lazy" style="object-fit:contain;max-height:160px">
+            {% endif %}
+          </div>
+          <div class="lab">
+            <b>{{ col.title }}</b>
+            <small>{{ col.description | strip_html | truncatewords: 6 | default: 'Handcrafted Borosilicate' }}</small>
+            <br>
+            <span class="price">From ${{ min_price }}</span>
+          </div>
+        </a>
+      {% endif %}
+    {% endfor %}
   </div>
 </section>
 

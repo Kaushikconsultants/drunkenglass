@@ -85,27 +85,47 @@
       <div>
         <h4>Glassware Categories</h4>
         <div class="mega-cols">
-          <a class="mcol" href="/collections/tumblers" style="--bg:#f8fac4">
-            <img src="{{ 'r3-r3tu113.webp' | asset_url }}" alt="Tumblers" width="48" height="48" loading="lazy" style="object-fit:contain">
-            <span>Tumblers</span>
+          <a class="mcol" href="{{ collections['tumblers'].url | default: '/collections/tumblers' }}" style="--bg:#f8fac4">
+            {% if collections['tumblers'].products.first.featured_image %}
+              <img src="{{ collections['tumblers'].products.first.featured_image | image_url: width: 96 }}" alt="Tumblers" width="48" height="48" loading="lazy" style="object-fit:contain">
+            {% else %}
+              <img src="{{ 'r3-r3tu113.webp' | asset_url }}" alt="Tumblers" width="48" height="48" loading="lazy" style="object-fit:contain">
+            {% endif %}
+            <span>{{ collections['tumblers'].title | default: 'Tumblers' }}</span>
           </a>
-          <a class="mcol" href="/collections/mugs" style="--bg:#ffe1e8">
-            <img src="{{ 'r3-r3tc117.webp' | asset_url }}" alt="Mugs & Cups" width="48" height="48" loading="lazy" style="object-fit:contain">
-            <span>Mugs & Cups</span>
+          <a class="mcol" href="{{ collections['mugs'].url | default: '/collections/mugs' }}" style="--bg:#ffe1e8">
+            {% if collections['mugs'].products.first.featured_image %}
+              <img src="{{ collections['mugs'].products.first.featured_image | image_url: width: 96 }}" alt="Mugs & Cups" width="48" height="48" loading="lazy" style="object-fit:contain">
+            {% else %}
+              <img src="{{ 'r3-r3tc117.webp' | asset_url }}" alt="Mugs & Cups" width="48" height="48" loading="lazy" style="object-fit:contain">
+            {% endif %}
+            <span>{{ collections['mugs'].title | default: 'Mugs & Cups' }}</span>
           </a>
-          <a class="mcol" href="/collections/double-glass" style="--bg:#f2f1f0">
-            <img src="{{ 'r3-r3dg107.webp' | asset_url }}" alt="Double Wall" width="48" height="48" loading="lazy" style="object-fit:contain">
-            <span>Double Wall</span>
+          <a class="mcol" href="{{ collections['double-glass'].url | default: '/collections/double-glass' }}" style="--bg:#f2f1f0">
+            {% if collections['double-glass'].products.first.featured_image %}
+              <img src="{{ collections['double-glass'].products.first.featured_image | image_url: width: 96 }}" alt="Double Wall" width="48" height="48" loading="lazy" style="object-fit:contain">
+            {% else %}
+              <img src="{{ 'r3-r3dg107.webp' | asset_url }}" alt="Double Wall" width="48" height="48" loading="lazy" style="object-fit:contain">
+            {% endif %}
+            <span>{{ collections['double-glass'].title | default: 'Double Wall' }}</span>
           </a>
-          <a class="mcol" href="/collections/cocktail-glasses" style="--bg:#dfe8ff">
-            <img src="{{ 'r3-r3co240.webp' | asset_url }}" alt="Cocktail Coupes" width="48" height="48" loading="lazy" style="object-fit:contain">
-            <span>Cocktails</span>
+          <a class="mcol" href="{{ collections['cocktail-glasses'].url | default: '/collections/cocktail-glasses' }}" style="--bg:#dfe8ff">
+            {% if collections['cocktail-glasses'].products.first.featured_image %}
+              <img src="{{ collections['cocktail-glasses'].products.first.featured_image | image_url: width: 96 }}" alt="Cocktail Coupes" width="48" height="48" loading="lazy" style="object-fit:contain">
+            {% else %}
+              <img src="{{ 'r3-r3co240.webp' | asset_url }}" alt="Cocktail Coupes" width="48" height="48" loading="lazy" style="object-fit:contain">
+            {% endif %}
+            <span>{{ collections['cocktail-glasses'].title | default: 'Cocktails' }}</span>
           </a>
-          <a class="mcol" href="/collections/wine-glasses" style="--bg:#eaef29">
-            <img src="{{ 'r3-r3wg237.webp' | asset_url }}" alt="Wine Glasses" width="48" height="48" loading="lazy" style="object-fit:contain">
-            <span>Wine Glasses</span>
+          <a class="mcol" href="{{ collections['wine-glasses'].url | default: '/collections/wine-glasses' }}" style="--bg:#eaef29">
+            {% if collections['wine-glasses'].products.first.featured_image %}
+              <img src="{{ collections['wine-glasses'].products.first.featured_image | image_url: width: 96 }}" alt="Wine Glasses" width="48" height="48" loading="lazy" style="object-fit:contain">
+            {% else %}
+              <img src="{{ 'r3-r3wg237.webp' | asset_url }}" alt="Wine Glasses" width="48" height="48" loading="lazy" style="object-fit:contain">
+            {% endif %}
+            <span>{{ collections['wine-glasses'].title | default: 'Wine Glasses' }}</span>
           </a>
-          <a class="mcol" href="/collections/all" style="--bg:#ffffff;justify-content:center">
+          <a class="mcol" href="{{ collections['all'].url | default: '/collections/all' }}" style="--bg:#ffffff;justify-content:center">
             <span style="font:400 20px var(--f-display)">All Glasses</span>
           </a>
         </div>
