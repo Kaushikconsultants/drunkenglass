@@ -54,7 +54,7 @@
           <span style="font-size:22px;flex-shrink:0">💎</span>
           <div style="min-width:0">
             <b style="font-size:12.5px;display:block;line-height:1.2">Pure Borosilicate</b>
-            <span style="font-size:11px;color:var(--muted)">Lead & Cadmium Free</span>
+            <span style="font-size:11px;color:var(--muted)">Lead-Free · FDA & Prop 65 Safe</span>
           </div>
         </div>
 
@@ -323,6 +323,72 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
 });
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org/",
+  "@type": "Product",
+  "name": {{ product.title | json }},
+  "image": [
+    {% if product.featured_image %}
+      {{ product.featured_image | image_url: width: 800 | json }}
+    {% else %}
+      {{ 'r3-r3co240.webp' | asset_url | json }}
+    {% endif %}
+  ],
+  "description": {{ product.description | strip_html | truncatewords: 35 | default: "Handcrafted high borosilicate glassware engineered for thermal shock resistance from -20°C to 150°C. 100% lead-free, cadmium-free, California Prop 65 and FDA food contact safe." | json }},
+  "sku": {{ product.selected_or_first_available_variant.sku | default: product.variants.first.sku | default: 'DG-BORO' | json }},
+  "mpn": {{ product.selected_or_first_available_variant.sku | default: product.variants.first.sku | default: 'DG-BORO' | json }},
+  "brand": {
+    "@type": "Brand",
+    "name": {{ product.vendor | default: "Drunken Glass" | json }}
+  },
+  "offers": {
+    "@type": "Offer",
+    "url": {{ shop.url | append: product.url | json }},
+    "priceCurrency": "USD",
+    "price": "{{ current_price }}.00",
+    "priceValidUntil": "2027-12-31",
+    "itemCondition": "https://schema.org/NewCondition",
+    "availability": {% if product.available %}"https://schema.org/InStock"{% else %}"https://schema.org/OutOfStock"{% endif %},
+    "shippingDetails": {
+      "@type": "OfferShippingDetails",
+      "shippingRate": {
+        "@type": "MonetaryAmount",
+        "value": "0",
+        "currency": "USD"
+      },
+      "shippingDestination": {
+        "@type": "DefinedRegion",
+        "addressCountry": "US"
+      },
+      "deliveryTime": {
+        "@type": "ShippingDeliveryTime",
+        "handlingTime": {
+          "@type": "QuantitativeValue",
+          "minValue": 0,
+          "maxValue": 1,
+          "unitCode": "d"
+        },
+        "transitTime": {
+          "@type": "QuantitativeValue",
+          "minValue": 3,
+          "maxValue": 5,
+          "unitCode": "d"
+        }
+      }
+    },
+    "hasMerchantReturnPolicy": {
+      "@type": "MerchantReturnPolicy",
+      "applicableCountry": "US",
+      "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+      "merchantReturnDays": 30,
+      "returnMethod": "https://schema.org/ReturnByMail",
+      "returnFees": "https://schema.org/FreeReturn"
+    }
+  }
+}
 </script>
 
 {% schema %}
