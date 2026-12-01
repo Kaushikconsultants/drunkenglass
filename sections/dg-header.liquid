@@ -1,3 +1,7 @@
+{%- assign main_menu = linklists[section.settings.menu] -%}
+{%- assign mega_link = nil -%}{%- assign mega_index = -1 -%}
+{%- for link in main_menu.links -%}{%- if link.links.size > 0 -%}{%- assign mega_link = link -%}{%- assign mega_index = forloop.index0 -%}{%- break -%}{%- endif -%}{%- endfor -%}
+{%- assign tile_colors = '#f8fac4,#ffe1e8,#f2f1f0,#dfe8ff,#eaef29,#e8f6ee,#fff1d6,#efe3ff' | split: ',' -%}
 <header class="hdr" id="dg-header">
   <div class="wrap hdr-in">
     <!-- Left: Navigation (Desktop) / Hamburger (Mobile) -->
@@ -7,19 +11,21 @@
       </button>
 
       <nav class="nav" aria-label="Main Navigation">
-        <a href="{{ routes.all_products_collection_url | default: '/collections/all' }}">Shop All</a>
-        <button id="dgMegaTrigger" type="button" aria-expanded="false" aria-controls="dgMega">
-          Collections 
-          <svg class="chevron" width="12" height="8" viewBox="0 0 12 8"><path d="M1 1l5 5 5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg>
-        </button>
-        <a href="/pages/build-a-set">Build a Set</a>
-        <a href="/pages/gifting">Gifting</a>
-        <a href="/pages/our-story">Our Story</a>
+        {%- for link in main_menu.links -%}
+          {%- if forloop.index0 == mega_index -%}
+            <button id="dgMegaTrigger" type="button" aria-expanded="false" aria-controls="dgMega">
+              {{ link.title }}
+              <svg class="chevron" width="12" height="8" viewBox="0 0 12 8"><path d="M1 1l5 5 5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+            </button>
+          {%- else -%}
+            <a href="{{ link.url }}"{% if link.active or link.child_active %} aria-current="page"{% endif %}>{{ link.title }}</a>
+          {%- endif -%}
+        {%- endfor -%}
       </nav>
     </div>
 
     <!-- Center: Brand Logo -->
-    <a class="logo" href="/" aria-label="Drunken Glass Home">
+    <a class="logo" href="{{ routes.root_url }}" aria-label="Drunken Glass Home">
       <span class="d" style="color:var(--blue, #2765fa)">drunken</span>
       <span class="g" style="color:var(--berry, #ef426f)">glass</span>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1c1 7 4 10 11 11-7 1-10 4-11 11-1-7-4-10-11-11 7-1 10-4 11-11z"/></svg>
@@ -42,10 +48,12 @@
         </a>
       {%- endif -%}
 
-      <a class="ibtn hide-m" href="/pages/wishlist" aria-label="Wishlist">
+      {%- if section.settings.wishlist_url != blank -%}
+      <a class="ibtn hide-m" href="{{ section.settings.wishlist_url }}" aria-label="Wishlist">
         <svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-9.2-9.3C1.6 7.3 3.8 4 7.3 4c2 0 3.5 1.1 4.7 2.8C13.2 5.1 14.7 4 16.7 4c3.5 0 5.7 3.3 4.5 6.7C19.5 15.4 12 20 12 20z" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>
         <span class="dot" id="dgWishCount" style="display:none;"></span>
       </a>
+      {%- endif -%}
 
       <!-- Bag Button with Responsive Pill on Desktop, Icon on Mobile -->
       <button class="bagbtn" id="dgBagBtn" type="button" aria-label="Open bag">
@@ -69,83 +77,59 @@
         <button type="submit" class="btn btn-blue sm" style="min-height:46px;padding:0 20px;flex-shrink:0">Search</button>
         <button type="button" id="dgCloseSearch" class="ibtn" aria-label="Close search" style="flex-shrink:0">✕</button>
       </form>
+      {%- assign quick = linklists[section.settings.search_menu] -%}
+      {%- if quick.links.size > 0 -%}
       <div style="display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap">
         <span style="font-size:12px;color:var(--muted);font-weight:700">Quick Searches:</span>
-        <a class="chip" href="/collections/tumblers" style="height:26px;font-size:12px;padding:0 10px">Tumblers</a>
-        <a class="chip" href="/collections/mugs" style="height:26px;font-size:12px;padding:0 10px">Mugs</a>
-        <a class="chip" href="/collections/cocktail-glasses" style="height:26px;font-size:12px;padding:0 10px">Coupes</a>
-        <a class="chip" href="/pages/build-a-set" style="height:26px;font-size:12px;padding:0 10px">Build a Set ($99)</a>
+        {%- for link in quick.links -%}
+          <a class="chip" href="{{ link.url }}" style="height:26px;font-size:12px;padding:0 10px">{{ link.title }}</a>
+        {%- endfor -%}
       </div>
+      {%- endif -%}
     </div>
   </div>
 
-  <!-- Mega Menu Dropdown -->
+  {%- if mega_link -%}
+  <!-- Mega Menu Dropdown (items = children of the first main-menu link that has sub-links) -->
   <div class="mega" id="dgMega">
     <div class="mega-in">
       <div>
-        <h4>Glassware Categories</h4>
+        <h4>{{ mega_link.title }}</h4>
         <div class="mega-cols">
-          <a class="mcol" href="{{ collections['tumblers'].url | default: '/collections/tumblers' }}" style="--bg:#f8fac4">
-            {% if collections['tumblers'].products.first.featured_image %}
-              <img src="{{ collections['tumblers'].products.first.featured_image | image_url: width: 96 }}" alt="Tumblers" width="48" height="48" loading="lazy" style="object-fit:cover">
-            {% else %}
-              <img src="{{ 'r3-r3tu113.webp' | asset_url }}" alt="Tumblers" width="48" height="48" loading="lazy" style="object-fit:cover">
-            {% endif %}
-            <span>{{ collections['tumblers'].title | default: 'Tumblers' }}</span>
-          </a>
-          <a class="mcol" href="{{ collections['mugs'].url | default: '/collections/mugs' }}" style="--bg:#ffe1e8">
-            {% if collections['mugs'].products.first.featured_image %}
-              <img src="{{ collections['mugs'].products.first.featured_image | image_url: width: 96 }}" alt="Mugs & Cups" width="48" height="48" loading="lazy" style="object-fit:cover">
-            {% else %}
-              <img src="{{ 'r3-r3tc117.webp' | asset_url }}" alt="Mugs & Cups" width="48" height="48" loading="lazy" style="object-fit:cover">
-            {% endif %}
-            <span>{{ collections['mugs'].title | default: 'Mugs & Cups' }}</span>
-          </a>
-          <a class="mcol" href="{{ collections['double-glass'].url | default: '/collections/double-glass' }}" style="--bg:#f2f1f0">
-            {% if collections['double-glass'].products.first.featured_image %}
-              <img src="{{ collections['double-glass'].products.first.featured_image | image_url: width: 96 }}" alt="Double Wall" width="48" height="48" loading="lazy" style="object-fit:cover">
-            {% else %}
-              <img src="{{ 'r3-r3dg107.webp' | asset_url }}" alt="Double Wall" width="48" height="48" loading="lazy" style="object-fit:cover">
-            {% endif %}
-            <span>{{ collections['double-glass'].title | default: 'Double Wall' }}</span>
-          </a>
-          <a class="mcol" href="{{ collections['cocktail-glasses'].url | default: '/collections/cocktail-glasses' }}" style="--bg:#dfe8ff">
-            {% if collections['cocktail-glasses'].products.first.featured_image %}
-              <img src="{{ collections['cocktail-glasses'].products.first.featured_image | image_url: width: 96 }}" alt="Cocktail Coupes" width="48" height="48" loading="lazy" style="object-fit:cover">
-            {% else %}
-              <img src="{{ 'r3-r3co240.webp' | asset_url }}" alt="Cocktail Coupes" width="48" height="48" loading="lazy" style="object-fit:cover">
-            {% endif %}
-            <span>{{ collections['cocktail-glasses'].title | default: 'Cocktails' }}</span>
-          </a>
-          <a class="mcol" href="{{ collections['wine-glasses'].url | default: '/collections/wine-glasses' }}" style="--bg:#eaef29">
-            {% if collections['wine-glasses'].products.first.featured_image %}
-              <img src="{{ collections['wine-glasses'].products.first.featured_image | image_url: width: 96 }}" alt="Wine Glasses" width="48" height="48" loading="lazy" style="object-fit:cover">
-            {% else %}
-              <img src="{{ 'r3-r3wg237.webp' | asset_url }}" alt="Wine Glasses" width="48" height="48" loading="lazy" style="object-fit:cover">
-            {% endif %}
-            <span>{{ collections['wine-glasses'].title | default: 'Wine Glasses' }}</span>
-          </a>
-          <a class="mcol" href="{{ collections['all'].url | default: '/collections/all' }}" style="--bg:#ffffff;justify-content:center">
-            <span style="font:400 20px var(--f-display)">All Glasses</span>
+          {%- for child in mega_link.links -%}
+            {%- assign cimg = nil -%}
+            {%- if child.type == 'collection_link' -%}
+              {%- assign cimg = child.object.image | default: child.object.products.first.featured_image -%}
+            {%- elsif child.type == 'product_link' -%}
+              {%- assign cimg = child.object.featured_image -%}
+            {%- endif -%}
+            <a class="mcol" href="{{ child.url }}" style="--bg:{{ tile_colors[forloop.index0] | default: '#ffffff' }}">
+              {%- if cimg -%}<img src="{{ cimg | image_url: width: 160 }}" alt="" width="56" height="70" loading="lazy">{%- endif -%}
+              <span>{{ child.title }}</span>
+            </a>
+          {%- endfor -%}
+          <a class="mcol" href="{{ mega_link.url }}" style="--bg:#ffffff;justify-content:center">
+            <span style="font:400 20px var(--f-display)">{{ section.settings.mega_all_label }}</span>
           </a>
         </div>
       </div>
+      {%- assign side = linklists[section.settings.mega_side_menu] -%}
+      {%- if side.links.size > 0 -%}
       <div class="mega-list">
-        <h4>Shop By Type</h4>
-        <a href="/collections/tumblers">Tumblers</a>
-        <a href="/collections/mugs">Mugs</a>
-        <a href="/collections/espresso-tea">Espresso + Tea</a>
-        <a href="/collections/cocktail-glasses">Cocktail Glasses</a>
-        <a href="/collections/sets-and-accessories">Sets & Accessories</a>
-        <a href="/pages/build-a-set">Build a Set</a>
+        <h4>{{ side.title }}</h4>
+        {%- for link in side.links -%}<a href="{{ link.url }}">{{ link.title }}</a>{%- endfor -%}
       </div>
-      <a class="mega-promo" href="/pages/quiz">
-        <b>Which Glass Are You?</b>
-        <span>3 quick questions. One perfect glass. Zero commitment issues.</span>
-        <span class="btn btn-lime sm" style="align-self:flex-start">Take the Quiz</span>
+      {%- endif -%}
+      {%- if section.settings.promo_heading != blank -%}
+      <a class="mega-promo" href="{{ section.settings.promo_link | default: routes.root_url }}">
+        <b>{{ section.settings.promo_heading }}</b>
+        <span>{{ section.settings.promo_text }}</span>
+        {%- if section.settings.promo_button != blank -%}<span class="btn btn-lime sm" style="align-self:flex-start">{{ section.settings.promo_button }}</span>{%- endif -%}
       </a>
+      {%- endif -%}
     </div>
   </div>
+  {%- endif -%}
 </header>
 
 <!-- Mobile Menu Drawer -->
@@ -158,22 +142,22 @@
   </div>
   <div class="dbody">
     <nav class="mnav" aria-label="mobile">
-      <a href="/collections/all">Shop All</a>
-      <a href="/pages/build-a-set">Build a Set</a>
-      <a href="/pages/gifting">Gifting</a>
-      <a href="/products/digital-gift-card">Gift Cards</a>
-      <a href="/pages/quiz">Which Glass Are You?</a>
-      <a href="/pages/our-story">Our Story</a>
+      {%- for link in main_menu.links -%}
+        {%- unless forloop.index0 == mega_index -%}<a href="{{ link.url }}">{{ link.title }}</a>{%- endunless -%}
+      {%- endfor -%}
+      {%- if section.settings.promo_heading != blank and section.settings.promo_link != blank -%}
+        <a href="{{ section.settings.promo_link }}">{{ section.settings.promo_heading }}</a>
+      {%- endif -%}
     </nav>
-    <p class="lbl" style="margin:16px 0 8px;font:700 13px var(--f-head);color:var(--muted)">Glassware</p>
+    {%- if mega_link -%}
+    <p class="lbl" style="margin:16px 0 8px;font:700 13px var(--f-head);color:var(--muted)">{{ mega_link.title }}</p>
     <div class="mnav-cols">
-      <a class="mcol" href="/collections/tumblers" style="--bg:#f8fac4"><span>Tumblers</span></a>
-      <a class="mcol" href="/collections/mugs" style="--bg:#ffe1e8"><span>Mugs & Cups</span></a>
-      <a class="mcol" href="/collections/double-glass" style="--bg:#f2f1f0"><span>Double Wall</span></a>
-      <a class="mcol" href="/collections/cocktail-glasses" style="--bg:#dfe8ff"><span>Cocktails</span></a>
-      <a class="mcol" href="/collections/wine-glasses" style="--bg:#eaef29"><span>Wine Glasses</span></a>
-      <a class="mcol" href="/collections/all" style="--bg:#ffffff"><span>All Glasses</span></a>
+      {%- for child in mega_link.links -%}
+        <a class="mcol" href="{{ child.url }}" style="--bg:{{ tile_colors[forloop.index0] | default: '#ffffff' }}"><span>{{ child.title }}</span></a>
+      {%- endfor -%}
+      <a class="mcol" href="{{ mega_link.url }}" style="--bg:#ffffff"><span>{{ section.settings.mega_all_label }}</span></a>
     </div>
+    {%- endif -%}
   </div>
 </aside>
 
@@ -258,11 +242,18 @@ document.addEventListener('DOMContentLoaded', function() {
 {% schema %}
 {
   "name": "DG Header",
-  "settings": [],
-  "presets": [
-    {
-      "name": "DG Header"
-    }
-  ]
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "Main menu", "default": "main-menu", "info": "The first link that has sub-links opens the mega menu." },
+    { "type": "link_list", "id": "mega_side_menu", "label": "Mega menu side list", "default": "shop-by-vibe" },
+    { "type": "text", "id": "mega_all_label", "label": "Mega menu 'view all' tile", "default": "All Collections" },
+    { "type": "link_list", "id": "search_menu", "label": "Search quick links", "default": "search-quick-links" },
+    { "type": "header", "content": "Mega menu promo" },
+    { "type": "text", "id": "promo_heading", "label": "Heading", "default": "Which Glass Are You?" },
+    { "type": "text", "id": "promo_text", "label": "Text", "default": "3 quick questions. One perfect glass. Zero commitment issues." },
+    { "type": "text", "id": "promo_button", "label": "Button label", "default": "Take the Quiz" },
+    { "type": "url", "id": "promo_link", "label": "Link", "default": "/pages/quiz" },
+    { "type": "url", "id": "wishlist_url", "label": "Wishlist page (leave empty to hide the heart icon)" }
+  ],
+  "presets": [{ "name": "DG Header" }]
 }
 {% endschema %}
