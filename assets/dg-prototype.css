@@ -1473,3 +1473,16 @@ body .pdp-gallery .g-main img,.g-thumb img,.mcol img,#resImg,#dgCartDrawer img,#
 body .pdp-gallery .g-main{background:var(--cloud,#f2f1f0)!important}
 .g-thumb img,.mcol img{background:var(--cloud,#f2f1f0)}
 body .pmedia .pcard-img,body .rail .pmedia img,body .pcard .pmedia img{object-fit:contain!important;object-position:center!important}
+/* 4:5 STANDARD pass 3: fit by width */
+:root{--card-max:calc((100svh - var(--chrome) - 352px) * .8);--card-max-gift:calc((100svh - var(--chrome) - 500px) * .8)}
+@media (max-width:760px){
+  :root{--card-max:calc((100svh - var(--chrome) - 430px) * .8);--card-max-gift:calc((100svh - var(--chrome) - 450px) * .8)}
+  body .pdp-gallery .g-main{height:min(34svh,100vw)!important}
+  #dg-build-a-set-teaser .set-banner > div:last-child{max-width:min(100%,calc((100svh - var(--chrome) - 430px) / 1.25))!important}
+}
+@media (max-width:760px) and (max-height:760px){
+  :root{--card-max:calc((100svh - var(--chrome) - 400px) * .8)}
+  body .pdp-gallery .g-main{height:30svh!important}
+  #dg-build-a-set-teaser .set-banner > div:last-child{max-width:min(100%,calc((100svh - var(--chrome) - 400px) / 1.25))!important}
+  #dg-build-a-set-teaser .sub{display:none}
+}
