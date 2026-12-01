@@ -1465,3 +1465,10 @@ body .gift-grid{grid-template-columns:repeat(4,minmax(0,var(--card-max-gift)))!i
   :root{--card-max:calc((100svh - var(--chrome) - 300px) * .8)}
   body .pdp-gallery .g-main{height:32svh!important}
 }
+
+/* 4:5 STANDARD pass 2: never crop. 4:5 images fill the frame exactly; any image
+   that is not 4:5 yet is shown whole on the frame's brand colour (contain). */
+body .pmedia img,body .bento .era .art img,.cat .art img,.bset-slot img,#dg-build-a-set-teaser img,
+body .pdp-gallery .g-main img,.g-thumb img,.mcol img,#resImg,#dgCartDrawer img,#dgAddedDrawer img,#dg-gifting-tiles .pcard img,#bsetSlots img{object-fit:contain!important;object-position:center!important}
+body .pdp-gallery .g-main{background:var(--cloud,#f2f1f0)!important}
+.g-thumb img,.mcol img{background:var(--cloud,#f2f1f0)}
