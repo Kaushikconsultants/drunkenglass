@@ -1406,3 +1406,62 @@ html,body{overflow-x:clip}
   .bento .era.big>div:first-child p{display:none}
   .bento .era .count{top:6px;right:6px;font-size:9px!important;padding:1px 6px!important}
 }
+
+/* ==========================================================================
+   4:5 STANDARD (Dec 2026): every product/collection photo is 4:5, so every
+   frame is exactly 4:5 and never crops. Screen-fit is done by narrowing the
+   card width (--card-max), never by cutting the photo's height.
+   ========================================================================== */
+:root{--card-max:calc((100svh - var(--chrome) - 330px) * .8);--card-max-gift:calc((100svh - var(--chrome) - 430px) * .8)}
+body .pmedia,body .rail .pmedia,body [id^="dg-related"] .pmedia,body .gift-panel .pmedia,body #tab-host .pmedia{aspect-ratio:4/5!important;max-height:none!important;height:auto!important}
+body .pmedia img{object-fit:cover!important;object-position:center!important}
+
+/* desktop/tablet rails + grids: narrower cards instead of shorter photos */
+body .rail{grid-auto-columns:min(calc((100% - 60px) / 4),var(--card-max))!important}
+body [id^="dg-related"] .grid-4{grid-template-columns:repeat(4,minmax(0,min(1fr,var(--card-max))))!important;grid-template-columns:repeat(4,minmax(0,var(--card-max)))!important;justify-content:start}
+body .gift-grid{grid-template-columns:repeat(4,minmax(0,var(--card-max-gift)))!important;justify-content:start}
+@media (max-width:1100px){
+  body .rail{grid-auto-columns:min(calc((100% - 40px) / 3),var(--card-max))!important}
+  body .gift-grid{grid-template-columns:repeat(4,minmax(0,var(--card-max-gift)))!important;overflow-x:auto}
+}
+
+/* Build-a-set teaser + tray, small thumbs: 4:5 */
+#dg-build-a-set-teaser .set-banner > div:last-child > div{aspect-ratio:4/5!important}
+#dg-build-a-set-teaser .set-banner > div:last-child{max-width:min(100%,calc((100svh - var(--chrome) - 200px) / 1.25))!important}
+#bsetSlots img{width:56px!important;height:70px!important;object-fit:cover!important}
+#dgCartDrawer img[width="40"],#dgAddedDrawer img[width="40"]{width:40px!important;height:50px!important}
+#dg-gifting-tiles .pcard img{width:88px!important;height:110px!important;object-fit:cover!important;border-radius:6px}
+
+/* Bento (desktop): 4:5 photo panel on the right of each tile, label on the left */
+@media (min-width:761px){
+  body .bento .era .art{position:absolute!important;top:0!important;bottom:0!important;right:0!important;left:auto!important;inset:auto!important;top:0!important;bottom:0!important;right:0!important;
+    width:auto!important;height:100%!important;aspect-ratio:4/5;border-left:2px solid var(--ink)}
+  body .bento .era .art img{width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important}
+  body .bento .era{justify-content:space-between!important}
+  body .bento .era>div:first-child{order:0;max-width:46%;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;color:var(--fg)}
+  body .bento .era>div:first-child b{color:var(--fg)}
+  body .bento .era.big>div:first-child p{display:block}
+  body .bento .era .count{position:relative!important;top:auto!important;right:auto!important;align-self:flex-start;order:1}
+}
+
+@media (max-width:760px){
+  :root{--card-max:calc((100svh - var(--chrome) - 320px) * .8);--card-max-gift:calc((100svh - var(--chrome) - 400px) * .8)}
+  body .rail{grid-auto-columns:min(72%,var(--card-max))!important}
+  body [id^="dg-related"] .grid-4 > .pcard,body .gift-grid > .pcard{flex:0 0 min(62%,var(--card-max))!important}
+  body .gift-grid{grid-template-columns:none!important}
+  /* PDP main photo exactly 4:5 */
+  body .pdp-gallery .g-main{aspect-ratio:4/5!important;width:auto!important;height:min(40svh,110vw)!important;margin-inline:auto;justify-self:center}
+  body .pdp-gallery .g-main img{object-fit:cover!important}
+  /* Bento (phone): swipe row of 4:5 cards, label under the photo */
+  body .bento{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:10px!important;padding-bottom:6px;grid-template-columns:none!important}
+  body .bento .era,body .bento .era.big,body .bento .era.wide{flex:0 0 min(42%,calc((100svh - var(--chrome) - 260px) * .8));scroll-snap-align:start;display:flex!important;flex-direction:column!important;justify-content:flex-start!important;padding:0!important;grid-column:auto!important;grid-row:auto!important;min-height:0!important}
+  body .bento .era .art{position:relative!important;inset:auto!important;width:100%!important;height:auto!important;aspect-ratio:4/5;border-bottom:2px solid var(--ink)}
+  body .bento .era .art img{width:100%!important;height:100%!important;object-fit:cover!important}
+  body .bento .era>div:first-child{order:2;max-width:none;width:100%;background:var(--bg)!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:6px 8px!important}
+  body .bento .era>div:first-child b{font-size:13px!important}
+  body .bento .era .count{top:6px!important;right:6px!important}
+}
+@media (max-width:760px) and (max-height:760px){
+  :root{--card-max:calc((100svh - var(--chrome) - 300px) * .8)}
+  body .pdp-gallery .g-main{height:32svh!important}
+}
