@@ -1472,3 +1472,4 @@ body .pmedia img,body .bento .era .art img,.cat .art img,.bset-slot img,#dg-buil
 body .pdp-gallery .g-main img,.g-thumb img,.mcol img,#resImg,#dgCartDrawer img,#dgAddedDrawer img,#dg-gifting-tiles .pcard img,#bsetSlots img{object-fit:contain!important;object-position:center!important}
 body .pdp-gallery .g-main{background:var(--cloud,#f2f1f0)!important}
 .g-thumb img,.mcol img{background:var(--cloud,#f2f1f0)}
+body .pmedia .pcard-img,body .rail .pmedia img,body .pcard .pmedia img{object-fit:contain!important;object-position:center!important}
