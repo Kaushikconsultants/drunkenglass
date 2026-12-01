@@ -1,6 +1,7 @@
 {%- assign main_menu = linklists[section.settings.menu] -%}
 {%- assign mega_link = nil -%}{%- assign mega_index = -1 -%}
 {%- for link in main_menu.links -%}{%- if link.links.size > 0 -%}{%- assign mega_link = link -%}{%- assign mega_index = forloop.index0 -%}{%- break -%}{%- endif -%}{%- endfor -%}
+{%- assign promo_url = section.settings.promo_link | default: pages['quiz'].url | default: routes.root_url -%}
 {%- assign tile_colors = '#f8fac4,#ffe1e8,#f2f1f0,#dfe8ff,#eaef29,#e8f6ee,#fff1d6,#efe3ff' | split: ',' -%}
 <header class="hdr" id="dg-header">
   <div class="wrap hdr-in">
@@ -77,7 +78,7 @@
         <button type="submit" class="btn btn-blue sm" style="min-height:46px;padding:0 20px;flex-shrink:0">Search</button>
         <button type="button" id="dgCloseSearch" class="ibtn" aria-label="Close search" style="flex-shrink:0">✕</button>
       </form>
-      {%- assign quick = linklists[section.settings.search_menu] -%}
+      {%- assign quick_key = section.settings.search_menu | default: 'search-quick-links' -%}{%- assign quick = linklists[quick_key] -%}
       {%- if quick.links.size > 0 -%}
       <div style="display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap">
         <span style="font-size:12px;color:var(--muted);font-weight:700">Quick Searches:</span>
@@ -113,7 +114,7 @@
           </a>
         </div>
       </div>
-      {%- assign side = linklists[section.settings.mega_side_menu] -%}
+      {%- assign side_key = section.settings.mega_side_menu | default: 'shop-by-vibe' -%}{%- assign side = linklists[side_key] -%}
       {%- if side.links.size > 0 -%}
       <div class="mega-list">
         <h4>{{ side.title }}</h4>
@@ -121,7 +122,7 @@
       </div>
       {%- endif -%}
       {%- if section.settings.promo_heading != blank -%}
-      <a class="mega-promo" href="{{ section.settings.promo_link | default: routes.root_url }}">
+      <a class="mega-promo" href="{{ promo_url }}">
         <b>{{ section.settings.promo_heading }}</b>
         <span>{{ section.settings.promo_text }}</span>
         {%- if section.settings.promo_button != blank -%}<span class="btn btn-lime sm" style="align-self:flex-start">{{ section.settings.promo_button }}</span>{%- endif -%}
@@ -145,8 +146,8 @@
       {%- for link in main_menu.links -%}
         {%- unless forloop.index0 == mega_index -%}<a href="{{ link.url }}">{{ link.title }}</a>{%- endunless -%}
       {%- endfor -%}
-      {%- if section.settings.promo_heading != blank and section.settings.promo_link != blank -%}
-        <a href="{{ section.settings.promo_link }}">{{ section.settings.promo_heading }}</a>
+      {%- if section.settings.promo_heading != blank -%}
+        <a href="{{ promo_url }}">{{ section.settings.promo_heading }}</a>
       {%- endif -%}
     </nav>
     {%- if mega_link -%}
@@ -244,14 +245,14 @@ document.addEventListener('DOMContentLoaded', function() {
   "name": "DG Header",
   "settings": [
     { "type": "link_list", "id": "menu", "label": "Main menu", "default": "main-menu", "info": "The first link that has sub-links opens the mega menu." },
-    { "type": "link_list", "id": "mega_side_menu", "label": "Mega menu side list", "default": "shop-by-vibe" },
+    { "type": "link_list", "id": "mega_side_menu", "label": "Mega menu side list" , "info": "Empty = uses the menu with handle shop-by-vibe" },
     { "type": "text", "id": "mega_all_label", "label": "Mega menu 'view all' tile", "default": "All Collections" },
-    { "type": "link_list", "id": "search_menu", "label": "Search quick links", "default": "search-quick-links" },
+    { "type": "link_list", "id": "search_menu", "label": "Search quick links" , "info": "Empty = uses the menu with handle search-quick-links" },
     { "type": "header", "content": "Mega menu promo" },
     { "type": "text", "id": "promo_heading", "label": "Heading", "default": "Which Glass Are You?" },
     { "type": "text", "id": "promo_text", "label": "Text", "default": "3 quick questions. One perfect glass. Zero commitment issues." },
     { "type": "text", "id": "promo_button", "label": "Button label", "default": "Take the Quiz" },
-    { "type": "url", "id": "promo_link", "label": "Link", "default": "/pages/quiz" },
+    { "type": "url", "id": "promo_link", "label": "Link", "info": "Empty = the quiz page" },
     { "type": "url", "id": "wishlist_url", "label": "Wishlist page (leave empty to hide the heart icon)" }
   ],
   "presets": [{ "name": "DG Header" }]
