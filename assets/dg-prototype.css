@@ -1388,3 +1388,4 @@ html,body{overflow-x:clip}
 .gift-panel .pmedia{max-height:calc(100svh - var(--chrome) - 520px)}
 .gift-panel > p{margin-top:8px!important}
 @media (max-width:760px){.gift-panel .pmedia{max-height:30svh!important}}
+@media (max-width:760px) and (max-height:760px){#dg-gifting-page .page-head .sub{display:none}#dg-gifting-page .page-head .badge{display:none!important}}
