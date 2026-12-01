@@ -1350,3 +1350,14 @@ html,body{overflow-x:clip}
   #dg-build-a-set-teaser .set-banner > div:last-child{max-width:min(100%,29svh)}
   #tab-host .pmedia{max-height:28svh!important}
 }
+
+/* HEADER LOGO FIT (Dec 2026): logo never runs under the search/bag buttons */
+@media (max-width:479px){
+  #dg-header .hdr-in{gap:8px!important}
+  #dg-header .logo{position:static!important;transform:none!important;left:auto!important;flex:1 1 auto;min-width:0;justify-content:center;
+    font-size:clamp(15px,calc((100vw - 188px) / 8),24px)!important;overflow:hidden}
+}
+@media (max-width:399px){
+  #dg-header .logo svg{display:none!important}
+  #dg-header .logo{font-size:clamp(15px,calc((100vw - 176px) / 7.4),22px)!important}
+}
