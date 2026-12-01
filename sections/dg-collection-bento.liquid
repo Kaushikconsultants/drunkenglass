@@ -21,7 +21,7 @@
         <b>{{ c_tumblers.title | default: 'Tumbler Glasses' }}</b>
         <p>{{ c_tumblers.description | strip_html | truncatewords: 8 | default: 'Fluted, highball, and cold brew borosilicate tumblers.' }}</p>
       </div>
-      <span class="count">{{ c_tumblers.all_products_count | default: 4 }} Designs</span>
+      <span class="count">{{ c_tumblers.all_products_count | default: 0 }} {{ c_tumblers.all_products_count | pluralize: "Design", "Designs" }}</span>
       <div class="art">
         {% if c_tumblers.image %}
           <img src="{{ c_tumblers.image | image_url: width: 800 }}" alt="{{ c_tumblers.title | escape }}" width="160" height="200" loading="lazy" style="object-fit:cover">
@@ -39,7 +39,7 @@
         <b>{{ c_mugs.title | default: 'Mugs & Cups' }}</b>
         <p>{{ c_mugs.description | strip_html | truncatewords: 8 | default: 'Thermal shock resistant for boiling coffee & tea.' }}</p>
       </div>
-      <span class="count">{{ c_mugs.all_products_count | default: 8 }} Designs</span>
+      <span class="count">{{ c_mugs.all_products_count | default: 0 }} {{ c_mugs.all_products_count | pluralize: "Design", "Designs" }}</span>
       <div class="art">
         {% if c_mugs.image %}
           <img src="{{ c_mugs.image | image_url: width: 800 }}" alt="{{ c_mugs.title | escape }}" width="130" height="160" loading="lazy" style="object-fit:cover">
@@ -57,7 +57,7 @@
         <b>{{ c_double.title | default: 'Double Wall' }}</b>
         <p>{{ c_double.description | strip_html | truncatewords: 8 | default: 'Insulated borosilicate keeps heat in and hands cool.' }}</p>
       </div>
-      <span class="count">{{ c_double.all_products_count | default: 4 }} Designs</span>
+      <span class="count">{{ c_double.all_products_count | default: 0 }} {{ c_double.all_products_count | pluralize: "Design", "Designs" }}</span>
       <div class="art">
         {% if c_double.image %}
           <img src="{{ c_double.image | image_url: width: 800 }}" alt="{{ c_double.title | escape }}" width="130" height="160" loading="lazy" style="object-fit:cover">
@@ -75,7 +75,7 @@
         <b>{{ c_cocktails.title | default: 'Cocktail Coupes' }}</b>
         <p>{{ c_cocktails.description | strip_html | truncatewords: 8 | default: 'Wide rims, vintage cuts, and cocktail bar grade clarity.' }}</p>
       </div>
-      <span class="count">{{ c_cocktails.all_products_count | default: 8 }} Designs</span>
+      <span class="count">{{ c_cocktails.all_products_count | default: 0 }} {{ c_cocktails.all_products_count | pluralize: "Design", "Designs" }}</span>
       <div class="art">
         {% if c_cocktails.image %}
           <img src="{{ c_cocktails.image | image_url: width: 800 }}" alt="{{ c_cocktails.title | escape }}" width="160" height="200" loading="lazy" style="object-fit:cover">
@@ -93,7 +93,7 @@
         <b>{{ c_espresso.title | default: 'Espresso & Tea' }}</b>
         <p>{{ c_espresso.description | strip_html | truncatewords: 8 | default: 'Cortados, cappuccinos and slow morning sips.' }}</p>
       </div>
-      <span class="count">{{ c_espresso.all_products_count | default: 8 }} Designs</span>
+      <span class="count">{{ c_espresso.all_products_count | default: 0 }} {{ c_espresso.all_products_count | pluralize: "Design", "Designs" }}</span>
       <div class="art">
         {% if c_espresso.image %}
           <img src="{{ c_espresso.image | image_url: width: 800 }}" alt="{{ c_espresso.title | escape }}" width="130" height="160" loading="lazy" style="object-fit:cover">
@@ -111,7 +111,7 @@
         <b>{{ c_wine.title | default: 'Wine Glasses' }}</b>
         <p>{{ c_wine.description | strip_html | truncatewords: 8 | default: 'Ultra-fine stems and balloon bowls for evening wine.' }}</p>
       </div>
-      <span class="count">{{ c_wine.all_products_count | default: 4 }} Designs</span>
+      <span class="count">{{ c_wine.all_products_count | default: 0 }} {{ c_wine.all_products_count | pluralize: "Design", "Designs" }}</span>
       <div class="art">
         {% if c_wine.image %}
           <img src="{{ c_wine.image | image_url: width: 800 }}" alt="{{ c_wine.title | escape }}" width="130" height="160" loading="lazy" style="object-fit:cover">
@@ -129,7 +129,7 @@
         <b>All Glassware</b>
         <p>{{ c_all.description | strip_html | truncatewords: 8 | default: 'Every glass, every era, in one place.' }}</p>
       </div>
-      <span class="count">{{ c_all.all_products_count | default: 20 }} Designs</span>
+      <span class="count">{{ c_all.all_products_count | default: 0 }} {{ c_all.all_products_count | pluralize: "Design", "Designs" }}</span>
       <div class="art">
         {% if c_all.products.first.featured_image %}
           <img src="{{ c_all.products.first.featured_image | image_url: width: 800 }}" alt="All Glassware" width="130" height="160" loading="lazy" style="object-fit:cover">
