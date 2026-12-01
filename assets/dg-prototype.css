@@ -1307,3 +1307,14 @@ aside.drawer.open,.dg-drawer.open,.drawer.open{transform:none}
   #dg-quiz .h2{font-size:28px}
   #dg-quiz .sub{display:none}
 }
+
+/* FIT-TO-SCREEN pass 4 */
+html,body{overflow-x:clip}
+.pmedia{max-height:calc(100svh - var(--chrome) - 340px)}
+#tab-host .pmedia{max-height:calc(100svh - var(--chrome) - 400px)}
+#dg-product-rail .sec-head,.rail-head{margin-bottom:clamp(10px,1.6svh,20px)}
+@media (max-width:760px){
+  .lens{width:min(100%,26svh)}
+  .hero-pill{margin-bottom:6px}
+  .rail .pmedia{max-height:28svh!important}
+}
