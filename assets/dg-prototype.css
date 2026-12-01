@@ -1385,3 +1385,6 @@ html,body{overflow-x:clip}
   .tab{height:34px;padding:0 12px;font-size:13px}
   .corp-form{grid-template-columns:1fr}
 }
+.gift-panel .pmedia{max-height:calc(100svh - var(--chrome) - 520px)}
+.gift-panel > p{margin-top:8px!important}
+@media (max-width:760px){.gift-panel .pmedia{max-height:30svh!important}}
