@@ -24,9 +24,9 @@
       <span class="count">{{ c_tumblers.all_products_count | default: 4 }} Designs</span>
       <div class="art">
         {% if c_tumblers.image %}
-          <img src="{{ c_tumblers.image | image_url: width: 320 }}" alt="{{ c_tumblers.title | escape }}" width="160" height="200" loading="lazy" style="object-fit:cover">
+          <img src="{{ c_tumblers.image | image_url: width: 800 }}" alt="{{ c_tumblers.title | escape }}" width="160" height="200" loading="lazy" style="object-fit:cover">
         {% elsif c_tumblers.products.first.featured_image %}
-          <img src="{{ c_tumblers.products.first.featured_image | image_url: width: 320 }}" alt="{{ c_tumblers.title | escape }}" width="160" height="200" loading="lazy" style="object-fit:cover">
+          <img src="{{ c_tumblers.products.first.featured_image | image_url: width: 800 }}" alt="{{ c_tumblers.title | escape }}" width="160" height="200" loading="lazy" style="object-fit:cover">
         {% else %}
           <img src="{{ 'r3-r3tu113.webp' | asset_url }}" alt="Tumblers" width="160" height="200" loading="lazy" style="object-fit:cover">
         {% endif %}
@@ -42,9 +42,9 @@
       <span class="count">{{ c_mugs.all_products_count | default: 8 }} Designs</span>
       <div class="art">
         {% if c_mugs.image %}
-          <img src="{{ c_mugs.image | image_url: width: 260 }}" alt="{{ c_mugs.title | escape }}" width="130" height="160" loading="lazy" style="object-fit:cover">
+          <img src="{{ c_mugs.image | image_url: width: 800 }}" alt="{{ c_mugs.title | escape }}" width="130" height="160" loading="lazy" style="object-fit:cover">
         {% elsif c_mugs.products.first.featured_image %}
-          <img src="{{ c_mugs.products.first.featured_image | image_url: width: 260 }}" alt="{{ c_mugs.title | escape }}" width="130" height="160" loading="lazy" style="object-fit:cover">
+          <img src="{{ c_mugs.products.first.featured_image | image_url: width: 800 }}" alt="{{ c_mugs.title | escape }}" width="130" height="160" loading="lazy" style="object-fit:cover">
         {% else %}
           <img src="{{ 'r3-r3tc117.webp' | asset_url }}" alt="Mugs" width="130" height="160" loading="lazy" style="object-fit:cover">
         {% endif %}
@@ -60,9 +60,9 @@
       <span class="count">{{ c_double.all_products_count | default: 4 }} Designs</span>
       <div class="art">
         {% if c_double.image %}
-          <img src="{{ c_double.image | image_url: width: 260 }}" alt="{{ c_double.title | escape }}" width="130" height="160" loading="lazy" style="object-fit:cover">
+          <img src="{{ c_double.image | image_url: width: 800 }}" alt="{{ c_double.title | escape }}" width="130" height="160" loading="lazy" style="object-fit:cover">
         {% elsif c_double.products.first.featured_image %}
-          <img src="{{ c_double.products.first.featured_image | image_url: width: 260 }}" alt="{{ c_double.title | escape }}" width="130" height="160" loading="lazy" style="object-fit:cover">
+          <img src="{{ c_double.products.first.featured_image | image_url: width: 800 }}" alt="{{ c_double.title | escape }}" width="130" height="160" loading="lazy" style="object-fit:cover">
         {% else %}
           <img src="{{ 'r3-r3dg107.webp' | asset_url }}" alt="Double Wall" width="130" height="160" loading="lazy" style="object-fit:cover">
         {% endif %}
@@ -78,9 +78,9 @@
       <span class="count">{{ c_cocktails.all_products_count | default: 8 }} Designs</span>
       <div class="art">
         {% if c_cocktails.image %}
-          <img src="{{ c_cocktails.image | image_url: width: 320 }}" alt="{{ c_cocktails.title | escape }}" width="160" height="200" loading="lazy" style="object-fit:cover">
+          <img src="{{ c_cocktails.image | image_url: width: 800 }}" alt="{{ c_cocktails.title | escape }}" width="160" height="200" loading="lazy" style="object-fit:cover">
         {% elsif c_cocktails.products.first.featured_image %}
-          <img src="{{ c_cocktails.products.first.featured_image | image_url: width: 320 }}" alt="{{ c_cocktails.title | escape }}" width="160" height="200" loading="lazy" style="object-fit:cover">
+          <img src="{{ c_cocktails.products.first.featured_image | image_url: width: 800 }}" alt="{{ c_cocktails.title | escape }}" width="160" height="200" loading="lazy" style="object-fit:cover">
         {% else %}
           <img src="{{ 'r3-r3co240.webp' | asset_url }}" alt="Cocktail Coupes" width="160" height="200" loading="lazy" style="object-fit:cover">
         {% endif %}
@@ -96,9 +96,9 @@
       <span class="count">{{ c_espresso.all_products_count | default: 8 }} Designs</span>
       <div class="art">
         {% if c_espresso.image %}
-          <img src="{{ c_espresso.image | image_url: width: 260 }}" alt="{{ c_espresso.title | escape }}" width="130" height="160" loading="lazy" style="object-fit:cover">
+          <img src="{{ c_espresso.image | image_url: width: 800 }}" alt="{{ c_espresso.title | escape }}" width="130" height="160" loading="lazy" style="object-fit:cover">
         {% elsif c_espresso.products.first.featured_image %}
-          <img src="{{ c_espresso.products.first.featured_image | image_url: width: 260 }}" alt="{{ c_espresso.title | escape }}" width="130" height="160" loading="lazy" style="object-fit:cover">
+          <img src="{{ c_espresso.products.first.featured_image | image_url: width: 800 }}" alt="{{ c_espresso.title | escape }}" width="130" height="160" loading="lazy" style="object-fit:cover">
         {% else %}
           <img src="{{ 'r3-r3tc127.webp' | asset_url }}" alt="Espresso & Tea" width="130" height="160" loading="lazy" style="object-fit:cover">
         {% endif %}
@@ -114,9 +114,9 @@
       <span class="count">{{ c_wine.all_products_count | default: 4 }} Designs</span>
       <div class="art">
         {% if c_wine.image %}
-          <img src="{{ c_wine.image | image_url: width: 260 }}" alt="{{ c_wine.title | escape }}" width="130" height="160" loading="lazy" style="object-fit:cover">
+          <img src="{{ c_wine.image | image_url: width: 800 }}" alt="{{ c_wine.title | escape }}" width="130" height="160" loading="lazy" style="object-fit:cover">
         {% elsif c_wine.products.first.featured_image %}
-          <img src="{{ c_wine.products.first.featured_image | image_url: width: 260 }}" alt="{{ c_wine.title | escape }}" width="130" height="160" loading="lazy" style="object-fit:cover">
+          <img src="{{ c_wine.products.first.featured_image | image_url: width: 800 }}" alt="{{ c_wine.title | escape }}" width="130" height="160" loading="lazy" style="object-fit:cover">
         {% else %}
           <img src="{{ 'r3-r3wg237.webp' | asset_url }}" alt="Wine Glasses" width="130" height="160" loading="lazy" style="object-fit:cover">
         {% endif %}
@@ -132,7 +132,7 @@
       <span class="count">{{ c_all.all_products_count | default: 20 }} Designs</span>
       <div class="art">
         {% if c_all.products.first.featured_image %}
-          <img src="{{ c_all.products.first.featured_image | image_url: width: 260 }}" alt="All Glassware" width="130" height="160" loading="lazy" style="object-fit:cover">
+          <img src="{{ c_all.products.first.featured_image | image_url: width: 800 }}" alt="All Glassware" width="130" height="160" loading="lazy" style="object-fit:cover">
         {% else %}
           <img src="{{ 'r3-r3tu128.webp' | asset_url }}" alt="All Glassware" width="130" height="160" loading="lazy" style="object-fit:cover">
         {% endif %}

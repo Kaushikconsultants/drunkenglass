@@ -19,9 +19,9 @@
         <a class="cat" href="{{ col.url }}" style="--bg:{{ cat_colors[forloop.index0] }}">
           <div class="art">
             {% if col.image %}
-              <img src="{{ col.image | image_url: width: 260 }}" alt="{{ col.title | escape }}" width="130" height="160" loading="lazy" style="object-fit:cover;max-height:160px">
+              <img src="{{ col.image | image_url: width: 500 }}" alt="{{ col.title | escape }}" width="130" height="160" loading="lazy" style="object-fit:cover;max-height:160px">
             {% elsif col.products.first.featured_image %}
-              <img src="{{ col.products.first.featured_image | image_url: width: 260 }}" alt="{{ col.title | escape }}" width="130" height="160" loading="lazy" style="object-fit:cover;max-height:160px">
+              <img src="{{ col.products.first.featured_image | image_url: width: 500 }}" alt="{{ col.title | escape }}" width="130" height="160" loading="lazy" style="object-fit:cover;max-height:160px">
             {% else %}
               <img src="{{ 'r3-r3tu113.webp' | asset_url }}" alt="{{ col.title | escape }}" width="130" height="160" loading="lazy" style="object-fit:cover;max-height:160px">
             {% endif %}
