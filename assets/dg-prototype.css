@@ -1289,11 +1289,11 @@ aside.drawer.open,.dg-drawer.open,.drawer.open{transform:none}
 @media (max-width:760px){
   /* swipe rows instead of tall stacks */
   [id^="dg-related"] .grid-4,
-  #tab-host > div{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px!important;scrollbar-width:none;padding-bottom:6px}
+  .gift-grid{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px!important;scrollbar-width:none;padding-bottom:6px}
   [id^="dg-related"] .grid-4 > .pcard,
-  #tab-host > div > .pcard{flex:0 0 62%;scroll-snap-align:start}
+  .gift-grid > .pcard{flex:0 0 62%;scroll-snap-align:start}
   [id^="dg-related"] .pmedia{max-height:none!important}
-  #tab-host .pmedia{max-height:40svh!important}
+  .gift-panel .pmedia{max-height:40svh!important}
   .rail .pmedia{max-height:32svh!important}
   .rail .pinfo{padding:10px}
   .quiz-l{padding:16px;gap:8px}
@@ -1311,7 +1311,7 @@ aside.drawer.open,.dg-drawer.open,.drawer.open{transform:none}
 /* FIT-TO-SCREEN pass 4 */
 html,body{overflow-x:clip}
 .pmedia{max-height:calc(100svh - var(--chrome) - 340px)}
-#tab-host .pmedia{max-height:calc(100svh - var(--chrome) - 400px)}
+.gift-panel .pmedia{max-height:calc(100svh - var(--chrome) - 400px)}
 #dg-product-rail .sec-head,.rail-head{margin-bottom:clamp(10px,1.6svh,20px)}
 @media (max-width:760px){
   .lens{width:min(100%,26svh)}
@@ -1340,15 +1340,15 @@ html,body{overflow-x:clip}
 
 /* FIT-TO-SCREEN pass 6 */
 .pmedia{max-height:calc(100svh - var(--chrome) - 356px)}
-#tab-host .pmedia{max-height:calc(100svh - var(--chrome) - 470px)}
+.gift-panel .pmedia{max-height:calc(100svh - var(--chrome) - 470px)}
 @media (max-width:760px){
   .bento{grid-auto-rows:clamp(84px,calc((100svh - var(--chrome) - 230px) / 4),140px)!important}
-  #tab-host .pmedia{max-height:34svh!important}
+  .gift-panel .pmedia{max-height:34svh!important}
 }
 @media (max-width:760px) and (max-height:760px){
   .rail .pmedia{max-height:22svh!important}
   #dg-build-a-set-teaser .set-banner > div:last-child{max-width:min(100%,29svh)}
-  #tab-host .pmedia{max-height:28svh!important}
+  .gift-panel .pmedia{max-height:28svh!important}
 }
 
 /* HEADER LOGO FIT (Dec 2026): logo never runs under the search/bag buttons */
@@ -1360,4 +1360,28 @@ html,body{overflow-x:clip}
 @media (max-width:399px){
   #dg-header .logo svg{display:none!important}
   #dg-header .logo{font-size:clamp(12px,calc((100vw - 186px) / 8.4),22px)!important}
+}
+
+/* TABS + GIFTING (Dec 2026): pill tabs site-wide, gifting grid + corporate form */
+.tab{display:inline-flex;align-items:center;justify-content:center;height:38px;padding:0 16px;border:2px solid var(--ink);border-radius:999px;background:var(--paper);color:var(--ink);font:700 14px var(--f-head);white-space:nowrap;cursor:pointer;text-decoration:none;flex:0 0 auto;transition:background .15s,transform .15s,box-shadow .15s}
+.tab:hover{background:var(--lime);transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--ink)}
+.tab.on,.tab[aria-selected="true"]{background:var(--ink);color:#fff}
+.tab:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.gift-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:2px 2px 8px;margin-bottom:clamp(12px,2svh,24px)}
+.gift-tabs::-webkit-scrollbar{display:none}
+.gift-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,20px)}
+.corp-card{max-width:640px;margin:0 auto;background:#fff;border:2px solid var(--ink);border-radius:var(--r);box-shadow:var(--sh);padding:clamp(18px,3svh,36px)}
+.corp-card h3{font:700 clamp(20px,2.2vw,24px) var(--f-head);margin-bottom:6px}
+.corp-form{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;margin-top:12px}
+.corp-form label{display:flex;flex-direction:column;gap:4px;font:700 13px var(--f-head)}
+.corp-form label:nth-last-of-type(1){grid-column:1/-1}
+.corp-form input,.corp-form select,.corp-form textarea{width:100%;border:2px solid var(--ink);border-radius:var(--r);padding:9px 12px;font:500 14px var(--f-body);background:#fff;box-sizing:border-box}
+.corp-form textarea{resize:vertical;min-height:64px}
+.corp-form .btn{grid-column:1/-1;min-height:46px}
+.corp-ok,.corp-err{grid-column:1/-1;padding:10px 12px;border:2px solid var(--ink);border-radius:var(--r);font-weight:700}
+.corp-ok{background:var(--lime)}.corp-err{background:#ffe1e8}
+@media (max-width:1100px){.gift-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){
+  .tab{height:34px;padding:0 12px;font-size:13px}
+  .corp-form{grid-template-columns:1fr}
 }

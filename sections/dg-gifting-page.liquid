@@ -1,111 +1,118 @@
 <section class="wrap sec" id="dg-gifting-page" style="padding-top:16px">
-  <header class="page-head" style="margin-bottom:28px">
-    <span class="badge b-pink" style="display:inline-block;margin-bottom:8px">curated gift shop</span>
-    <h1 class="h2">gifting, sorted</h1>
-    <p class="sub">whether it’s a housewarming dinner, a birthday for your bestie, or corporate gifting for the team.</p>
+  <header class="page-head">
+    {%- if section.settings.badge != blank -%}<span class="badge b-pink" style="position:static;display:inline-block;margin-bottom:8px">{{ section.settings.badge }}</span>{%- endif -%}
+    <h1 class="h2">{{ section.settings.heading }}</h1>
+    {%- if section.settings.subheading != blank -%}<p class="sub">{{ section.settings.subheading }}</p>{%- endif -%}
   </header>
 
-  <!-- Recipient Tabs -->
-  <div class="tabs" role="tablist" id="dgGiftTabs" style="margin-bottom:28px;overflow-x:auto;padding-bottom:8px">
-    <button class="tab on" type="button" data-tab="host">for the host</button>
-    <button class="tab" type="button" data-tab="bestie">for the bestie</button>
-    <button class="tab" type="button" data-tab="couple">for the couple</button>
-    <button class="tab" type="button" data-tab="parents">for mom & dad</button>
-    <button class="tab" type="button" data-tab="office">office & corporate</button>
+  <!-- Persona tabs: Theme editor > Gifting > blocks (label + collection) -->
+  <div class="tabs gift-tabs" role="tablist" id="dgGiftTabs">
+    {%- for block in section.blocks -%}
+      <button class="tab{% if forloop.first %} on{% endif %}" type="button" role="tab" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" aria-controls="gift-panel-{{ block.id }}" data-panel="gift-panel-{{ block.id }}" {{ block.shopify_attributes }}>{{ block.settings.label }}</button>
+    {%- endfor -%}
+    {%- if section.settings.show_corporate -%}
+      <button class="tab{% if section.blocks.size == 0 %} on{% endif %}" type="button" role="tab" aria-selected="false" aria-controls="gift-panel-corporate" data-panel="gift-panel-corporate">{{ section.settings.corporate_tab }}</button>
+    {%- endif -%}
   </div>
 
-  <!-- Persona Tab: Host -->
-  <div class="gift-tab-content active" id="tab-host">
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px;margin-bottom:32px">
-      {%- assign gift_col = collections['gifts'] | default: collections['all'] -%}
-      {%- assign badge_list = 'Gift Favorite,Hosting Hit,Cute Pick,Couples Pick' | split: ',' -%}
-      {% for gp in gift_col.products limit: 4 %}
-        {%- assign gv = gp.selected_or_first_available_variant -%}
-        <article class="pcard">
-          <a class="pmedia" href="{{ gp.url }}" style="--bg:{% cycle '#f8fac4', '#dfe8ff', '#ffe1e8', '#f2f1f0' %}">
-            <span class="badge b-lime">{{ badge_list[forloop.index0] }}</span>
-            {% if gp.featured_image %}<img src="{{ gp.featured_image | image_url: width: 500 }}" alt="{{ gp.featured_image.alt | default: gp.title | escape }}" width="220" height="275" loading="lazy" style="object-fit:cover">{% endif %}
-          </a>
-          <div class="pinfo">
-            <b class="pname">{{ gp.title }}</b>
-            <span class="price">From {{ gp.price | money }}</span>
-            <button class="qadd" type="button" data-variant-id="{{ gv.id }}" data-title="{{ gp.title | escape }} · {{ gv.title | escape }}" data-price="{{ gv.price | money }}" data-sku="{{ gv.sku }}" data-img="{{ gp.featured_image | image_url: width: 300 }}">Add to Bag</button>
-          </div>
-        </article>
-      {% endfor %}
+  {%- for block in section.blocks -%}
+    {%- assign gcol = block.settings.collection | default: collections['gifts'] -%}
+    <div class="gift-tab-content gift-panel" id="gift-panel-{{ block.id }}" role="tabpanel"{% unless forloop.first %} hidden{% endunless %}>
+      <div class="gift-grid">
+        {%- for gp in gcol.products limit: 4 -%}
+          {%- assign gv = gp.selected_or_first_available_variant -%}
+          <article class="pcard">
+            <a class="pmedia" href="{{ gp.url }}" style="--bg:{% cycle '#f8fac4', '#dfe8ff', '#ffe1e8', '#f2f1f0' %}">
+              {%- if block.settings.badge != blank -%}<span class="badge b-lime">{{ block.settings.badge }}</span>{%- endif -%}
+              {%- if gp.featured_image -%}
+                <img src="{{ gp.featured_image | image_url: width: 500 }}" alt="{{ gp.featured_image.alt | default: gp.title | escape }}" width="400" height="500" loading="lazy">
+              {%- endif -%}
+            </a>
+            <div class="pinfo">
+              <a class="pname" href="{{ gp.url }}">{{ gp.title }}</a>
+              <span class="price">{% if gp.price_varies %}From {% endif %}{{ gp.price | money }}</span>
+              <button class="qadd" type="button" data-variant-id="{{ gv.id }}" data-title="{{ gp.title | escape }} · {{ gv.title | escape }}" data-price="{{ gv.price | money }}" data-sku="{{ gv.sku }}" data-img="{{ gp.featured_image | image_url: width: 300 }}">Add to Bag</button>
+            </div>
+          </article>
+        {%- else -%}
+          <p class="sub">Add products to the “{{ gcol.title | default: 'selected' }}” collection to show them here.</p>
+        {%- endfor -%}
+      </div>
+      {%- if gcol.url -%}<p style="margin-top:14px"><a class="link" href="{{ gcol.url }}">Shop All {{ gcol.title }}</a></p>{%- endif -%}
     </div>
-  </div>
+  {%- endfor -%}
 
-  <!-- Persona Tab: Office / Corporate Form -->
-  <div class="gift-tab-content" id="tab-office" style="display:none">
-    <div style="max-width:640px;margin:0 auto;background:#fff;border:2px solid var(--ink);border-radius:var(--r);box-shadow:var(--sh);padding:clamp(24px,5vw,40px)">
-      <span class="badge b-lime" style="position:static;display:inline-block;margin-bottom:8px">bulk & corporate</span>
-      <h3 style="font:700 24px var(--f-head);margin-bottom:8px">corporate gifting inquiry</h3>
-      <p style="color:var(--muted);font-size:14px;margin-bottom:20px">custom colorways, custom branding, and direct shipping to employee or client desks across the US.</p>
+  {%- if section.settings.show_corporate -%}
+  <!-- Corporate inquiry: real Shopify contact form (arrives in the store's contact email) -->
+  <div class="gift-tab-content gift-panel" id="gift-panel-corporate" role="tabpanel"{% if section.blocks.size > 0 %} hidden{% endif %}>
+    <div class="corp-card">
+      <span class="badge b-lime" style="position:static;display:inline-block;margin-bottom:8px">Bulk & Corporate</span>
+      <h3>{{ section.settings.corporate_heading }}</h3>
+      {%- if section.settings.corporate_text != blank -%}<p class="sub" style="font-size:14px">{{ section.settings.corporate_text }}</p>{%- endif -%}
 
-      <form id="dgCorpForm" style="display:flex;flex-direction:column;gap:14px">
-        <div>
-          <label style="font:700 13px var(--f-head);display:block;margin-bottom:4px">your name *</label>
-          <input type="text" required style="width:100%;border:2px solid var(--ink);border-radius:var(--r);padding:10px 14px;font-size:14px">
-        </div>
-        <div>
-          <label style="font:700 13px var(--f-head);display:block;margin-bottom:4px">company name *</label>
-          <input type="text" required style="width:100%;border:2px solid var(--ink);border-radius:var(--r);padding:10px 14px;font-size:14px">
-        </div>
-        <div>
-          <label style="font:700 13px var(--f-head);display:block;margin-bottom:4px">work email *</label>
-          <input type="email" required style="width:100%;border:2px solid var(--ink);border-radius:var(--r);padding:10px 14px;font-size:14px">
-        </div>
-        <div>
-          <label style="font:700 13px var(--f-head);display:block;margin-bottom:4px">estimated quantity *</label>
-          <select style="width:100%;border:2px solid var(--ink);border-radius:var(--r);padding:10px 14px;font-size:14px;background:#fff">
+      {%- form 'contact', id: 'dgCorpForm', class: 'corp-form' -%}
+        {%- if form.posted_successfully? -%}
+          <p class="corp-ok" role="status">Thanks! Your inquiry is in. We'll reply by email soon.</p>
+        {%- endif -%}
+        {%- if form.errors -%}
+          <p class="corp-err" role="alert">{{ form.errors | default_errors }}</p>
+        {%- endif -%}
+        <input type="hidden" name="contact[tags]" value="corporate-gifting">
+        <label>Your Name *<input type="text" name="contact[name]" required autocomplete="name" value="{{ form.name }}"></label>
+        <label>Company Name *<input type="text" name="contact[company]" required autocomplete="organization"></label>
+        <label>Work Email *<input type="email" name="contact[email]" required autocomplete="email" value="{{ form.email }}"></label>
+        <label>Estimated Quantity *
+          <select name="contact[quantity]" required>
             <option>25–50 pieces</option>
             <option>51–150 pieces</option>
             <option>151–500 pieces</option>
             <option>500+ pieces</option>
           </select>
-        </div>
-        <div>
-          <label style="font:700 13px var(--f-head);display:block;margin-bottom:4px">timeline / details</label>
-          <textarea style="width:100%;height:80px;border:2px solid var(--ink);border-radius:var(--r);padding:10px 14px;font-size:14px;resize:none" placeholder="event date, delivery address, or questions"></textarea>
-        </div>
-        <button class="btn btn-ink" type="submit" style="min-height:48px;font-size:15px">send inquiry</button>
-      </form>
+        </label>
+        <label>Timeline / Details<textarea name="contact[body]" rows="3" placeholder="Event date, delivery address or questions"></textarea></label>
+        <button class="btn btn-ink" type="submit">Send Inquiry</button>
+      {%- endform -%}
     </div>
   </div>
+  {%- endif -%}
 </section>
 
 <script>
-document.addEventListener('DOMContentLoaded', function() {
-  const tabs = document.querySelectorAll('#dgGiftTabs .tab');
-  const hostTab = document.getElementById('tab-host');
-  const officeTab = document.getElementById('tab-office');
-
-  tabs.forEach(tab => {
-    tab.addEventListener('click', function() {
-      tabs.forEach(t => t.classList.remove('on'));
-      tab.classList.add('on');
-
-      if (tab.dataset.tab === 'office') {
-        if (hostTab) hostTab.style.display = 'none';
-        if (officeTab) officeTab.style.display = 'block';
-      } else {
-        if (hostTab) hostTab.style.display = 'block';
-        if (officeTab) officeTab.style.display = 'none';
-      }
-    });
-  });
+document.addEventListener('DOMContentLoaded', function () {
+  var tabs = document.querySelectorAll('#dgGiftTabs .tab');
+  function show(id) {
+    tabs.forEach(function (t) { var on = t.dataset.panel === id; t.classList.toggle('on', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); });
+    document.querySelectorAll('#dg-gifting-page .gift-panel').forEach(function (p) { p.hidden = p.id !== id; });
+  }
+  tabs.forEach(function (t) { t.addEventListener('click', function () { show(t.dataset.panel); }); });
+  if (location.hash === '#corporate' || document.querySelector('#dgCorpForm .corp-ok, #dgCorpForm .corp-err')) show('gift-panel-corporate');
 });
 </script>
 
 {% schema %}
 {
   "name": "DG Gifting Hub",
-  "settings": [],
-  "presets": [
+  "settings": [
+    { "type": "text", "id": "badge", "label": "Badge", "default": "Curated Gift Shop" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Gifting, Sorted" },
+    { "type": "textarea", "id": "subheading", "label": "Text", "default": "Whether it's a housewarming dinner, a birthday for your bestie, or corporate gifting for the team." },
+    { "type": "header", "content": "Corporate tab" },
+    { "type": "checkbox", "id": "show_corporate", "label": "Show corporate inquiry tab", "default": true },
+    { "type": "text", "id": "corporate_tab", "label": "Tab label", "default": "Office & Corporate" },
+    { "type": "text", "id": "corporate_heading", "label": "Heading", "default": "Corporate Gifting Inquiry" },
+    { "type": "textarea", "id": "corporate_text", "label": "Text", "default": "Custom colorways, custom branding and direct shipping to your team. From 25 pieces." }
+  ],
+  "blocks": [
     {
-      "name": "DG Gifting Hub"
+      "type": "persona",
+      "name": "Gift tab",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Tab label", "default": "For The Host" },
+        { "type": "collection", "id": "collection", "label": "Collection to show" },
+        { "type": "text", "id": "badge", "label": "Card badge", "default": "Gift Pick" }
+      ]
     }
-  ]
+  ],
+  "presets": [{ "name": "DG Gifting Hub" }]
 }
 {% endschema %}

@@ -1,8 +1,65 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "gifting_hub": {
       "type": "dg-gifting-page",
-      "settings": {}
+      "settings": {
+        "badge": "Curated Gift Shop",
+        "heading": "Gifting, Sorted",
+        "subheading": "Whether it's a housewarming dinner, a birthday for your bestie, or corporate gifting for the team.",
+        "show_corporate": true,
+        "corporate_tab": "Office & Corporate",
+        "corporate_heading": "Corporate Gifting Inquiry",
+        "corporate_text": "Custom colorways, custom branding and direct shipping to your team. From 25 pieces."
+      },
+      "blocks": {
+        "host": {
+          "type": "persona",
+          "settings": {
+            "label": "For The Host",
+            "collection": "hosting",
+            "badge": "Hosting Hit"
+          }
+        },
+        "bestie": {
+          "type": "persona",
+          "settings": {
+            "label": "For The Bestie",
+            "collection": "cute-quirky",
+            "badge": "Bestie Pick"
+          }
+        },
+        "couple": {
+          "type": "persona",
+          "settings": {
+            "label": "For The Couple",
+            "collection": "couples",
+            "badge": "Couples Pick"
+          }
+        },
+        "parents": {
+          "type": "persona",
+          "settings": {
+            "label": "For Mom & Dad",
+            "collection": "coffee-bar",
+            "badge": "Coffee Lover"
+          }
+        }
+      },
+      "block_order": [
+        "host",
+        "bestie",
+        "couple",
+        "parents"
+      ]
     }
   },
   "order": [
