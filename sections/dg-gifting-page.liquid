@@ -17,31 +17,22 @@
   <!-- Persona Tab: Host -->
   <div class="gift-tab-content active" id="tab-host">
     <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px;margin-bottom:32px">
-      <!-- Item 1: R3TU113 -->
-      <article class="pcard">
-        <a class="pmedia" href="/products/r3-fluted-borosilicate-tumbler-glass-380ml-r3tu113" style="--bg:#f8fac4">
-          <span class="badge b-lime">Dinner Favorite</span>
-          <img src="{{ 'r3-r3tu113.webp' | asset_url }}" alt="R3 Fluted Tumbler" width="220" height="280" style="object-fit:contain">
-        </a>
-        <div class="pinfo">
-          <b class="pname">R3 Fluted Tumbler 380ml</b>
-          <span class="price">$32</span>
-          <button class="qadd" type="button" data-add="r3tu113">Add to Bag</button>
-        </div>
-      </article>
-
-      <!-- Item 2: R3CO240 -->
-      <article class="pcard">
-        <a class="pmedia" href="/products/r3-vintage-borosilicate-cocktail-coupe-280ml-r3co240" style="--bg:#dfe8ff">
-          <span class="badge b-blue">Cocktail Night</span>
-          <img src="{{ 'r3-r3co240.webp' | asset_url }}" alt="R3 Cocktail Coupe" width="220" height="280" style="object-fit:contain">
-        </a>
-        <div class="pinfo">
-          <b class="pname">R3 Cocktail Coupe 280ml</b>
-          <span class="price">$38</span>
-          <button class="qadd" type="button" data-add="r3co240">Add to Bag</button>
-        </div>
-      </article>
+      {%- assign gift_col = collections['gifts'] | default: collections['all'] -%}
+      {%- assign badge_list = 'Gift Favorite,Hosting Hit,Cute Pick,Couples Pick' | split: ',' -%}
+      {% for gp in gift_col.products limit: 4 %}
+        {%- assign gv = gp.selected_or_first_available_variant -%}
+        <article class="pcard">
+          <a class="pmedia" href="{{ gp.url }}" style="--bg:{% cycle '#f8fac4', '#dfe8ff', '#ffe1e8', '#f2f1f0' %}">
+            <span class="badge b-lime">{{ badge_list[forloop.index0] }}</span>
+            {% if gp.featured_image %}<img src="{{ gp.featured_image | image_url: width: 500 }}" alt="{{ gp.featured_image.alt | default: gp.title | escape }}" width="220" height="275" loading="lazy" style="object-fit:cover">{% endif %}
+          </a>
+          <div class="pinfo">
+            <b class="pname">{{ gp.title }}</b>
+            <span class="price">From {{ gp.price | money }}</span>
+            <button class="qadd" type="button" data-variant-id="{{ gv.id }}" data-title="{{ gp.title | escape }} · {{ gv.title | escape }}" data-price="{{ gv.price | money }}" data-sku="{{ gv.sku }}" data-img="{{ gp.featured_image | image_url: width: 300 }}">Add to Bag</button>
+          </div>
+        </article>
+      {% endfor %}
     </div>
   </div>
 

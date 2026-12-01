@@ -3,12 +3,12 @@
     <div class="sec-head">
       <div>
         <h2 class="h2">{{ section.settings.heading | default: 'Fresh Out The Furnace' }}</h2>
-        <p class="sub">{{ section.settings.subheading | default: 'Direct from R3 Exports Agra furnace. 100% Thermal Shock Borosilicate Glassware.' }}</p>
+        <p class="sub">{{ section.settings.subheading | default: 'Handmade borosilicate glasses and mugs, sold in sets of 2, 4 or 6.' }}</p>
       </div>
       <div class="tabs" role="tablist" id="dgRailTabs">
         <button class="tab on" role="tab" aria-selected="true" data-tab="new">New In</button>
         <button class="tab" role="tab" aria-selected="false" data-tab="hero">Hero Designs</button>
-        <button class="tab" role="tab" aria-selected="false" data-tab="under30">Under $30</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="under30">Under $35</button>
       </div>
     </div>
 
@@ -24,9 +24,9 @@
           <a class="pmedia" href="{{ product.url }}" style="--bg:{% cycle '#dfe8ff', '#f8fac4', '#ffe1e8', '#f2f1f0' %}" tabindex="-1">
             <span class="badge b-blue">{{ product.type | default: 'New In' }}</span>
             {% if product.featured_image %}
-              <img class="pcard-img" src="{{ product.featured_image | image_url: width: 360 }}" alt="{{ product.title | escape }}" width="220" height="280" loading="lazy" style="object-fit:contain">
+              <img class="pcard-img" src="{{ product.featured_image | image_url: width: 360 }}" alt="{{ product.title | escape }}" width="220" height="280" loading="lazy" style="object-fit:cover">
             {% else %}
-              <img class="pcard-img" src="{{ 'r3-r3co240.webp' | asset_url }}" alt="{{ product.title | escape }}" width="220" height="280" loading="lazy" style="object-fit:contain">
+              <img class="pcard-img" src="{{ 'r3-r3co240.webp' | asset_url }}" alt="{{ product.title | escape }}" width="220" height="280" loading="lazy" style="object-fit:cover">
             {% endif %}
           </a>
           <button class="heart" type="button" aria-label="Save to wishlist" data-wishlist="{{ product.handle }}">
@@ -34,16 +34,16 @@
           </button>
           <div class="pinfo">
             <a class="pname" href="{{ product.url }}">{{ product.title }}</a>
-            <span class="pmeta">SKU: {{ featured_variant.sku | default: 'B2B Grade' }} · Borosilicate</span>
+            <span class="pmeta">{{ product.metafields.custom.capacity.value | default: product.type }} · {{ product.type }}</span>
             <div class="prow">
-              <span class="price">${{ product.price | divided_by: 100.0 | round }}</span>
+              <span class="price">{% if product.price_varies %}From {% endif %}{{ product.price | money }}</span>
               {% if product.compare_at_price > product.price %}
-                <span class="strike" style="font-size:13px;color:var(--muted);text-decoration:line-through;margin-left:6px">${{ product.compare_at_price | divided_by: 100.0 | round }}</span>
+                <span class="strike" style="font-size:13px;color:var(--muted);text-decoration:line-through;margin-left:6px">{{ product.compare_at_price | money }}</span>
               {% endif %}
             </div>
             <div class="pfoot">
-              <span style="font-size:12px;font-weight:700;color:var(--ink)">{{ product.title | split: 'ml' | first | split: ' ' | last | default: '350' }} ml</span>
-              <button class="qadd dg-add-btn" type="button" data-variant-id="{{ featured_variant.id }}" data-title="{{ product.title | escape }}" data-price="{{ product.price | divided_by: 100.0 | round }}" data-sku="{{ featured_variant.sku }}" data-img="{% if product.featured_image %}{{ product.featured_image | image_url: width: 360 }}{% else %}{{ 'r3-r3co240.webp' | asset_url }}{% endif %}">Add to Bag</button>
+              <span style="font-size:12px;font-weight:700;color:var(--ink)">{{ product.metafields.custom.set_sizes.value | default: 'Set of 2' | replace: 'Set of ', '' | replace: ', ', ' · ' | prepend: 'Sets of ' }}</span>
+              <button class="qadd dg-add-btn" type="button" data-variant-id="{{ featured_variant.id }}" data-title="{{ product.title | escape }}" data-price="{{ featured_variant.price | money }}" data-sku="{{ featured_variant.sku }}" data-img="{% if product.featured_image %}{{ product.featured_image | image_url: width: 360 }}{% else %}{{ 'r3-r3co240.webp' | asset_url }}{% endif %}">Add to Bag</button>
             </div>
           </div>
         </article>
@@ -58,9 +58,9 @@
           <a class="pmedia" href="{{ product.url }}" style="--bg:{% cycle '#dfe8ff', '#f8fac4', '#ffe1e8', '#f2f1f0' %}" tabindex="-1">
             <span class="badge b-pink">Hero Design</span>
             {% if product.featured_image %}
-              <img class="pcard-img" src="{{ product.featured_image | image_url: width: 360 }}" alt="{{ product.title | escape }}" width="220" height="280" loading="lazy" style="object-fit:contain">
+              <img class="pcard-img" src="{{ product.featured_image | image_url: width: 360 }}" alt="{{ product.title | escape }}" width="220" height="280" loading="lazy" style="object-fit:cover">
             {% else %}
-              <img class="pcard-img" src="{{ 'r3-r3wg237.webp' | asset_url }}" alt="{{ product.title | escape }}" width="220" height="280" loading="lazy" style="object-fit:contain">
+              <img class="pcard-img" src="{{ 'r3-r3wg237.webp' | asset_url }}" alt="{{ product.title | escape }}" width="220" height="280" loading="lazy" style="object-fit:cover">
             {% endif %}
           </a>
           <button class="heart" type="button" aria-label="Save to wishlist" data-wishlist="{{ product.handle }}">
@@ -68,16 +68,16 @@
           </button>
           <div class="pinfo">
             <a class="pname" href="{{ product.url }}">{{ product.title }}</a>
-            <span class="pmeta">SKU: {{ featured_variant.sku | default: 'B2B Grade' }} · Borosilicate</span>
+            <span class="pmeta">{{ product.metafields.custom.capacity.value | default: product.type }} · {{ product.type }}</span>
             <div class="prow">
-              <span class="price">${{ product.price | divided_by: 100.0 | round }}</span>
+              <span class="price">{% if product.price_varies %}From {% endif %}{{ product.price | money }}</span>
               {% if product.compare_at_price > product.price %}
-                <span class="strike" style="font-size:13px;color:var(--muted);text-decoration:line-through;margin-left:6px">${{ product.compare_at_price | divided_by: 100.0 | round }}</span>
+                <span class="strike" style="font-size:13px;color:var(--muted);text-decoration:line-through;margin-left:6px">{{ product.compare_at_price | money }}</span>
               {% endif %}
             </div>
             <div class="pfoot">
-              <span style="font-size:12px;font-weight:700;color:var(--ink)">{{ product.title | split: 'ml' | first | split: ' ' | last | default: '360' }} ml</span>
-              <button class="qadd dg-add-btn full" type="button" data-variant-id="{{ featured_variant.id }}" data-title="{{ product.title | escape }}" data-price="{{ product.price | divided_by: 100.0 | round }}" data-sku="{{ featured_variant.sku }}" data-img="{% if product.featured_image %}{{ product.featured_image | image_url: width: 360 }}{% else %}{{ 'r3-r3wg237.webp' | asset_url }}{% endif %}">Add to Bag</button>
+              <span style="font-size:12px;font-weight:700;color:var(--ink)">{{ product.metafields.custom.set_sizes.value | default: 'Set of 2' | replace: 'Set of ', '' | replace: ', ', ' · ' | prepend: 'Sets of ' }}</span>
+              <button class="qadd dg-add-btn full" type="button" data-variant-id="{{ featured_variant.id }}" data-title="{{ product.title | escape }}" data-price="{{ featured_variant.price | money }}" data-sku="{{ featured_variant.sku }}" data-img="{% if product.featured_image %}{{ product.featured_image | image_url: width: 360 }}{% else %}{{ 'r3-r3wg237.webp' | asset_url }}{% endif %}">Add to Bag</button>
             </div>
           </div>
         </article>
@@ -90,15 +90,15 @@
       {% for product in col_under30.products %}
         {% assign featured_variant = product.selected_or_first_available_variant %}
         {% assign prod_dollars = product.price | divided_by: 100.0 | round %}
-        {% if prod_dollars <= 30 and count_under30 < 4 %}
+        {% if prod_dollars <= 35 and count_under30 < 4 %}
           {% assign count_under30 = count_under30 | plus: 1 %}
           <article class="pcard" data-handle="{{ product.handle }}" data-price="{{ prod_dollars }}">
             <a class="pmedia" href="{{ product.url }}" style="--bg:{% cycle '#dfe8ff', '#f8fac4', '#ffe1e8', '#f2f1f0' %}" tabindex="-1">
-              <span class="badge b-lime">Under $30</span>
+              <span class="badge b-lime">Under $35</span>
               {% if product.featured_image %}
-                <img class="pcard-img" src="{{ product.featured_image | image_url: width: 360 }}" alt="{{ product.title | escape }}" width="220" height="280" loading="lazy" style="object-fit:contain">
+                <img class="pcard-img" src="{{ product.featured_image | image_url: width: 360 }}" alt="{{ product.title | escape }}" width="220" height="280" loading="lazy" style="object-fit:cover">
               {% else %}
-                <img class="pcard-img" src="{{ 'r3-r3tu128.webp' | asset_url }}" alt="{{ product.title | escape }}" width="220" height="280" loading="lazy" style="object-fit:contain">
+                <img class="pcard-img" src="{{ 'r3-r3tu128.webp' | asset_url }}" alt="{{ product.title | escape }}" width="220" height="280" loading="lazy" style="object-fit:cover">
               {% endif %}
             </a>
             <button class="heart" type="button" aria-label="Save to wishlist" data-wishlist="{{ product.handle }}">
@@ -106,16 +106,16 @@
             </button>
             <div class="pinfo">
               <a class="pname" href="{{ product.url }}">{{ product.title }}</a>
-              <span class="pmeta">SKU: {{ featured_variant.sku | default: 'B2B Grade' }} · Borosilicate</span>
+              <span class="pmeta">{{ product.metafields.custom.capacity.value | default: product.type }} · {{ product.type }}</span>
               <div class="prow">
-                <span class="price">${{ prod_dollars }}</span>
+                <span class="price">{% if product.price_varies %}From {% endif %}{{ product.price | money }}</span>
                 {% if product.compare_at_price > product.price %}
-                  <span class="strike" style="font-size:13px;color:var(--muted);text-decoration:line-through;margin-left:6px">${{ product.compare_at_price | divided_by: 100.0 | round }}</span>
+                  <span class="strike" style="font-size:13px;color:var(--muted);text-decoration:line-through;margin-left:6px">{{ product.compare_at_price | money }}</span>
                 {% endif %}
               </div>
               <div class="pfoot">
-                <span style="font-size:12px;font-weight:700;color:var(--ink)">{{ product.title | split: 'ml' | first | split: ' ' | last | default: '350' }} ml</span>
-                <button class="qadd dg-add-btn full" type="button" data-variant-id="{{ featured_variant.id }}" data-title="{{ product.title | escape }}" data-price="{{ prod_dollars }}" data-sku="{{ featured_variant.sku }}" data-img="{% if product.featured_image %}{{ product.featured_image | image_url: width: 360 }}{% else %}{{ 'r3-r3tu128.webp' | asset_url }}{% endif %}">Add to Bag</button>
+                <span style="font-size:12px;font-weight:700;color:var(--ink)">{{ product.metafields.custom.set_sizes.value | default: 'Set of 2' | replace: 'Set of ', '' | replace: ', ', ' · ' | prepend: 'Sets of ' }}</span>
+                <button class="qadd dg-add-btn full" type="button" data-variant-id="{{ featured_variant.id }}" data-title="{{ product.title | escape }}" data-price="{{ featured_variant.price | money }}" data-sku="{{ featured_variant.sku }}" data-img="{% if product.featured_image %}{{ product.featured_image | image_url: width: 360 }}{% else %}{{ 'r3-r3tu128.webp' | asset_url }}{% endif %}">Add to Bag</button>
               </div>
             </div>
           </article>
@@ -168,7 +168,7 @@ document.addEventListener('DOMContentLoaded', function() {
       "type": "text",
       "id": "subheading",
       "label": "Subheading",
-      "default": "Direct from R3 Exports Agra furnace. 100% Thermal Shock Borosilicate Glassware."
+      "default": "Handmade borosilicate glasses and mugs, sold in sets of 2, 4 or 6."
     },
     {
       "type": "collection",

@@ -1,18 +1,18 @@
 <section class="wrap sec" id="dg-main-product" style="padding-top:16px">
-  {% assign current_price = product.price | divided_by: 100.0 | round %}
-  {% assign current_compare = product.compare_at_price | divided_by: 100.0 | round %}
-  {% if current_price == 0 %}
-    {% assign current_price = 36 %}
-  {% endif %}
-  {% if current_compare <= current_price %}
-    {% assign current_compare = current_price | times: 1.75 | round %}
-  {% endif %}
+  {%- assign cur = product.selected_or_first_available_variant -%}
+  {%- assign mf = product.metafields.custom -%}
+  {%- assign set_index = nil -%}
+  {%- for opt in product.options_with_values -%}
+    {%- assign oname = opt.name | downcase -%}
+    {%- if oname == 'set' or oname == 'pack' or oname == 'size' -%}{%- assign set_index = forloop.index0 -%}{%- endif -%}
+  {%- endfor -%}
 
   <!-- Breadcrumbs -->
   <nav class="crumbs" aria-label="breadcrumbs" style="margin-bottom:16px;font:500 13px var(--f-head);color:var(--muted)">
     <a href="/collections/all" style="text-decoration:none">Shop</a>
     <span style="margin:0 6px">/</span>
-    <a href="/collections/{{ product.collections.first.handle | default: 'all' }}" style="text-decoration:none">{{ product.collections.first.title | default: product.type | default: 'Glassware' }}</a>
+    {%- assign crumb = product.collections | where: 'handle', 'glasses' | first | default: product.collections.first -%}
+    <a href="{{ crumb.url | default: '/collections/all' }}" style="text-decoration:none">{{ crumb.title | default: product.type | default: 'Glassware' }}</a>
     <span style="margin:0 6px">/</span>
     <span style="color:var(--ink);font-weight:700">{{ product.title }}</span>
   </nav>
@@ -20,374 +20,271 @@
   <div class="pdp-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:clamp(24px,5vw,56px);align-items:start">
     <!-- Left: Gallery -->
     <div class="gallery" id="dgGallery">
-      <div class="g-main" style="background:#f8fac4;border:2px solid var(--ink);border-radius:var(--r);box-shadow:var(--sh);aspect-ratio:1;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative">
-        <span class="badge b-lime" style="position:absolute;top:16px;left:16px">{{ product.type | default: 'Borosilicate Glass' }}</span>
-        {% if product.featured_image %}
-          <img id="dgMainImg" src="{{ product.featured_image | image_url: width: 700 }}" alt="{{ product.title | escape }}" width="460" height="460" style="max-height:88%;max-width:88%;object-fit:contain">
+      <div class="g-main" style="background:#f8fac4;border:2px solid var(--ink);border-radius:var(--r);box-shadow:var(--sh);aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative">
+        {%- assign main_img = cur.featured_image | default: product.featured_image -%}
+        {% if main_img %}
+          <img id="dgMainImg" src="{{ main_img | image_url: width: 1000 }}" alt="{{ main_img.alt | default: product.title | escape }}" width="800" height="1000" style="width:100%;height:100%;object-fit:cover" fetchpriority="high">
         {% else %}
-          <img id="dgMainImg" src="{{ 'r3-r3co240.webp' | asset_url }}" alt="{{ product.title | escape }}" width="460" height="460" style="max-height:88%;max-width:88%;object-fit:contain">
+          {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
         {% endif %}
       </div>
 
-      <!-- Thumbnails (if multiple images) -->
       {% if product.images.size > 1 %}
-        <div style="display:flex;gap:12px;margin-top:16px;flex-wrap:wrap">
+        <div class="g-thumbs" style="display:flex;gap:10px;margin-top:14px;overflow-x:auto;padding-bottom:4px">
           {% for img in product.images %}
-            <button class="g-thumb {% if forloop.first %}on{% endif %}" type="button" style="border:2px solid {% if forloop.first %}var(--ink){% else %}var(--rule){% endif %};border-radius:var(--r);padding:4px;background:#fff;width:72px;height:72px;cursor:pointer" data-img="{{ img | image_url: width: 700 }}">
-              <img src="{{ img | image_url: width: 120 }}" alt="{{ product.title }}" width="60" height="60" style="object-fit:contain;height:100%;width:100%">
+            <button class="g-thumb {% if img.id == main_img.id %}on{% endif %}" type="button" style="flex:0 0 auto;border:2px solid {% if img.id == main_img.id %}var(--ink){% else %}var(--rule){% endif %};border-radius:var(--r);padding:3px;background:#fff;width:72px;height:90px;cursor:pointer" data-img="{{ img | image_url: width: 1000 }}" data-alt="{{ img.alt | escape }}" aria-label="Show image {{ forloop.index }}">
+              <img src="{{ img | image_url: width: 160 }}" alt="" width="64" height="80" loading="lazy" style="object-fit:cover;height:100%;width:100%;border-radius:4px">
             </button>
           {% endfor %}
         </div>
       {% endif %}
 
-      <!-- 4 Visual Benefit Badges below gallery on desktop -->
+      <!-- Benefit badges (claims limited to what the launch sheet confirms) -->
       <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:20px">
-        <div style="background:#fff;border:1.5px solid var(--ink);border-radius:var(--r);padding:12px;display:flex;align-items:center;gap:10px">
-          <span style="font-size:22px;flex-shrink:0">❄️🔥</span>
-          <div style="min-width:0">
-            <b style="font-size:12.5px;display:block;line-height:1.2">Thermal Shock Safe</b>
-            <span style="font-size:11px;color:var(--muted)">-20°C to 150°C Safe</span>
+        {%- assign badges = 'Hot + Cold Drinks|Heat-resistant borosilicate glass;Dishwasher Safe|Microwave safe too;Handmade|Every piece is a little different;Breakage Covered|Arrived broken? We replace it' | split: ';' -%}
+        {%- assign icons = '☕🧊,🧼,✋,🛡️' | split: ',' -%}
+        {% for b in badges %}
+          {%- assign parts = b | split: '|' -%}
+          <div style="background:#fff;border:1.5px solid var(--ink);border-radius:var(--r);padding:12px;display:flex;align-items:center;gap:10px">
+            <span style="font-size:22px;flex-shrink:0">{{ icons[forloop.index0] }}</span>
+            <div style="min-width:0">
+              <b style="font-size:12.5px;display:block;line-height:1.2">{{ parts[0] }}</b>
+              <span style="font-size:11px;color:var(--muted)">{{ parts[1] }}</span>
+            </div>
           </div>
-        </div>
-
-        <div style="background:#fff;border:1.5px solid var(--ink);border-radius:var(--r);padding:12px;display:flex;align-items:center;gap:10px">
-          <span style="font-size:22px;flex-shrink:0">💎</span>
-          <div style="min-width:0">
-            <b style="font-size:12.5px;display:block;line-height:1.2">Pure Borosilicate</b>
-            <span style="font-size:11px;color:var(--muted)">Lead-Free · FDA & Prop 65 Safe</span>
-          </div>
-        </div>
-
-        <div style="background:#fff;border:1.5px solid var(--ink);border-radius:var(--r);padding:12px;display:flex;align-items:center;gap:10px">
-          <span style="font-size:22px;flex-shrink:0">🧼</span>
-          <div style="min-width:0">
-            <b style="font-size:12.5px;display:block;line-height:1.2">Dishwasher Proof</b>
-            <span style="font-size:11px;color:var(--muted)">Never Clouds or Stains</span>
-          </div>
-        </div>
-
-        <div style="background:#fff;border:1.5px solid var(--ink);border-radius:var(--r);padding:12px;display:flex;align-items:center;gap:10px">
-          <span style="font-size:22px;flex-shrink:0">🛡️</span>
-          <div style="min-width:0">
-            <b style="font-size:12.5px;display:block;line-height:1.2">Free Replacement</b>
-            <span style="font-size:11px;color:var(--muted)">100% Breakage Insured</span>
-          </div>
-        </div>
+        {% endfor %}
       </div>
     </div>
 
-    <!-- Right: Buy Column & High-Converting Details -->
+    <!-- Right: Buy column -->
     <div class="pdp-info" style="display:flex;flex-direction:column;gap:20px">
       <div>
         <span class="chip" style="height:28px;padding:0 12px;font-size:12px;margin-bottom:8px;font-weight:700;display:inline-block">
-          {{ product.vendor | default: 'R3 Exports' }} · {{ product.type | default: 'Borosilicate Glass' }}
+          {{ product.vendor | default: 'Drunken Glass' }} · {{ product.type | default: 'Glassware' }}
         </span>
-        <h1 class="pdp-name" style="font:700 clamp(28px,3.8vw,44px)/1.1 var(--f-head);margin:8px 0;letter-spacing:-0.02em">
-          {{ product.title }}
-        </h1>
-        <p class="pdp-line" style="color:var(--muted);font-size:15px;margin:4px 0 0">
-          Model SKU: <strong>{{ product.variants.first.sku }}</strong> · Handcrafted in Agra Furnace (100% Laboratory Borosilicate)
-        </p>
+        <h1 class="pdp-name" style="font:700 clamp(28px,3.8vw,44px)/1.1 var(--f-head);margin:8px 0;letter-spacing:-0.02em">{{ product.title }}</h1>
+        {% if mf.capacity.value != blank %}
+          <p class="pdp-line" style="color:var(--muted);font-size:15px;margin:4px 0 0">
+            {{ mf.capacity.value }} each{% if mf.height.value != blank %} · {{ mf.height.value | split: ' (' | first }} tall{% endif %} · Sold in {{ mf.set_sizes.value | default: 'sets' | downcase }}
+          </p>
+        {% endif %}
       </div>
 
-      <!-- Price Box (Clean USD Dollars) -->
+      <!-- Price -->
       <div>
         <div class="pdp-price" style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap">
-          <span class="price" id="dgPriceMain" style="font-size:38px;font-weight:700;color:var(--ink)">${{ current_price }}</span>
-          {% if current_compare > current_price %}
-            <span class="strike" style="color:var(--muted);text-decoration:line-through;font-size:20px">${{ current_compare }}</span>
-            <span class="off badge b-pink" style="position:static;display:inline-block">
-              Save {{ current_compare | minus: current_price | times: 100.0 | divided_by: current_compare | round }}%
-            </span>
-          {% endif %}
+          <span class="price" id="dgPriceMain" style="font-size:38px;font-weight:700;color:var(--ink)">{{ cur.price | money }}</span>
+          <span class="strike" id="dgPriceCompare" style="color:var(--muted);text-decoration:line-through;font-size:20px;{% unless cur.compare_at_price > cur.price %}display:none{% endunless %}">{{ cur.compare_at_price | money }}</span>
+          <span class="mono" id="dgPerGlass" style="font-size:14px;color:var(--muted)"></span>
         </div>
-        <p class="tax" style="margin-top:4px;font-size:13px;color:var(--muted)">Sales tax calculated at checkout · Free US Shipping over $75</p>
+        <p class="tax" style="margin-top:4px;font-size:13px;color:var(--muted)">Taxes and shipping calculated at checkout · Free US shipping over $75</p>
       </div>
 
-      <!-- Shopify Add to Cart Form -->
       <form action="/cart/add" method="post" enctype="multipart/form-data" id="dgAddToCartForm" style="display:flex;flex-direction:column;gap:18px">
-        <input type="hidden" name="id" id="dgVariantId" value="{{ product.variants.first.id }}">
-        <input type="hidden" name="quantity" id="dgPackQtyInput" value="1">
+        <input type="hidden" name="id" id="dgVariantId" value="{{ cur.id }}">
+        <input type="hidden" name="quantity" value="1">
 
-        <!-- Pack / Quantity Selector (1, 2, 4, 12 Carton) -->
-        <div>
-          <p class="lbl" style="font:700 14px var(--f-head);margin-bottom:8px">Select Pack Size & Save:</p>
-          <div class="packs" role="radiogroup" aria-label="quantity pack" style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px">
-            <!-- Single -->
-            <label class="pack-card on" style="border:2px solid var(--ink);border-radius:var(--r);background:var(--lime-t);padding:14px;cursor:pointer;display:block">
-              <input type="radio" name="pack_radio" value="1" checked style="display:none">
-              <b style="display:block;font-size:15px">Single (1 Piece)</b>
-              <span class="mono" style="font-size:14px">${{ current_price }}</span>
-            </label>
+        {% unless product.has_only_default_variant %}
+          {% for opt in product.options_with_values %}
+            <fieldset class="dg-opt" data-index="{{ forloop.index0 }}" style="border:0;padding:0;margin:0">
+              <legend class="lbl" style="font:700 14px var(--f-head);margin-bottom:8px">
+                {% if forloop.index0 == set_index %}Pick your pack{% else %}{{ opt.name }}{% endif %}:
+                <span class="dg-opt-val" style="font-weight:500;color:var(--muted)">{{ opt.selected_value }}</span>
+              </legend>
+              {% if forloop.index0 == set_index %}
+                <div class="packs" style="display:grid;grid-template-columns:repeat({{ opt.values.size | at_most: 3 }},1fr);gap:10px">
+                  {% for val in opt.values %}
+                    {%- assign vprice = nil -%}
+                    {%- for v in product.variants -%}{%- if v.options[set_index] == val -%}{%- assign vprice = v.price -%}{%- break -%}{%- endif -%}{%- endfor -%}
+                    <label class="pack-card{% if val == opt.selected_value %} on{% endif %}" style="border:2px solid {% if val == opt.selected_value %}var(--ink){% else %}var(--rule){% endif %};border-radius:var(--r);background:{% if val == opt.selected_value %}var(--lime-t){% else %}#fff{% endif %};padding:12px;cursor:pointer;display:block;text-align:center">
+                      <input type="radio" name="opt{{ forloop.parentloop.index0 }}" value="{{ val | escape }}" {% if val == opt.selected_value %}checked{% endif %} style="position:absolute;opacity:0;pointer-events:none">
+                      <b style="display:block;font-size:15px">{{ val }}</b>
+                      <span class="mono" style="font-size:14px">{{ vprice | money }}</span>
+                    </label>
+                  {% endfor %}
+                </div>
+              {% else %}
+                <div class="swatch-row" style="display:flex;flex-wrap:wrap;gap:8px">
+                  {% for val in opt.values %}
+                    <label class="opt-pill{% if val == opt.selected_value %} on{% endif %}" style="border:2px solid {% if val == opt.selected_value %}var(--ink){% else %}var(--rule){% endif %};border-radius:999px;background:{% if val == opt.selected_value %}var(--lime-t){% else %}#fff{% endif %};padding:8px 14px;cursor:pointer;font:600 13px var(--f-head)">
+                      <input type="radio" name="opt{{ forloop.parentloop.index0 }}" value="{{ val | escape }}" {% if val == opt.selected_value %}checked{% endif %} style="position:absolute;opacity:0;pointer-events:none">
+                      {{ val }}
+                    </label>
+                  {% endfor %}
+                </div>
+              {% endif %}
+            </fieldset>
+          {% endfor %}
+        {% endunless %}
 
-            <!-- Pair (2) -->
-            <label class="pack-card" style="border:2px solid var(--rule);border-radius:var(--r);background:#fff;padding:14px;cursor:pointer;display:block">
-              <input type="radio" name="pack_radio" value="2" style="display:none">
-              <div style="display:flex;justify-content:space-between">
-                <b style="font-size:15px">Pair (2 Pieces)</b>
-                <span class="off badge b-pink" style="position:static;font-size:10px">5% Off</span>
-              </div>
-              <span class="mono" style="font-size:14px">${{ current_price | times: 2 | times: 0.95 | round }}</span>
-            </label>
-
-            <!-- Set of 4 -->
-            <label class="pack-card" style="border:2px solid var(--rule);border-radius:var(--r);background:#fff;padding:14px;cursor:pointer;display:block">
-              <input type="radio" name="pack_radio" value="4" style="display:none">
-              <div style="display:flex;justify-content:space-between">
-                <b style="font-size:15px">Set of 4</b>
-                <span class="off badge b-pink" style="position:static;font-size:10px">10% Off</span>
-              </div>
-              <span class="mono" style="font-size:14px">${{ current_price | times: 4 | times: 0.90 | round }}</span>
-            </label>
-
-            <!-- Master Carton (12) -->
-            <label class="pack-card" style="border:2px solid var(--rule);border-radius:var(--r);background:#fff;padding:14px;cursor:pointer;display:block">
-              <input type="radio" name="pack_radio" value="12" style="display:none">
-              <div style="display:flex;justify-content:space-between">
-                <b style="font-size:15px">Carton (12 Pieces)</b>
-                <span class="off badge b-pink" style="position:static;font-size:10px">15% Off</span>
-              </div>
-              <span class="mono" style="font-size:14px">${{ current_price | times: 12 | times: 0.85 | round }}</span>
-            </label>
-          </div>
-        </div>
-
-        <!-- Add to Bag CTA Button -->
         <div style="display:flex;gap:12px;align-items:center;margin-top:6px">
-          <button class="btn btn-blue full" id="dgBuyBtn" type="submit" style="min-height:56px;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px">
-            <span>Add to Bag</span>
+          <button class="btn btn-blue full" id="dgBuyBtn" type="submit" style="min-height:56px;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px" {% unless cur.available %}disabled{% endunless %}>
+            <span id="dgBuyLabel">{% if cur.available %}Add to Bag{% else %}Sold Out{% endif %}</span>
             <span>·</span>
-            <span class="mono" id="dgBuyTotal">${{ current_price }}</span>
-          </button>
-          <button class="heart" type="button" style="width:56px;height:56px;border:2px solid var(--ink);border-radius:var(--r);display:flex;align-items:center;justify-content:center;background:#fff;cursor:pointer;flex-shrink:0" aria-label="Save to wishlist">
-            <svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 20s-7.5-4.6-9.2-9.3C1.6 7.3 3.8 4 7.3 4c2 0 3.5 1.1 4.7 2.8C13.2 5.1 14.7 4 16.7 4c3.5 0 5.7 3.3 4.5 6.7C19.5 15.4 12 20 12 20z" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>
+            <span class="mono" id="dgBuyTotal">{{ cur.price | money }}</span>
           </button>
         </div>
+        <p style="margin:0;font-size:12px;color:var(--muted)">SKU: <span id="dgSku">{{ cur.sku }}</span></p>
       </form>
 
-      <!-- PREMIUM SPECIFICATIONS & HIGHLIGHTS ACCORDION MATRIX -->
-      <div class="pdp-accordion-group" style="display:flex;flex-direction:column;gap:12px;margin-top:12px">
-        
-        <!-- Accordion 1: Technical Specifications & Dimensions -->
-        <details class="pdp-acc" open style="background:#fff;border:2px solid var(--ink);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden;transition:all .2s ease">
+      <div class="pdp-accordion-group" style="display:flex;flex-direction:column;gap:12px;margin-top:4px">
+        {% if product.description != blank %}
+          <details class="pdp-acc" open style="background:#fff;border:2px solid var(--ink);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden">
+            <summary style="padding:16px;font:700 15px var(--f-head);cursor:pointer;display:flex;justify-content:space-between;align-items:center;background:var(--cloud);user-select:none">
+              <span>✨ About This Set</span><span class="acc-icon" style="font-size:18px;font-weight:700">▾</span>
+            </summary>
+            <div class="rte" style="padding:16px;border-top:1.5px solid var(--ink);font-size:15px;line-height:1.6">{{ product.description }}</div>
+          </details>
+        {% endif %}
+
+        <details class="pdp-acc" style="background:#fff;border:2px solid var(--ink);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden">
           <summary style="padding:16px;font:700 15px var(--f-head);cursor:pointer;display:flex;justify-content:space-between;align-items:center;background:var(--cloud);user-select:none">
-            <span style="display:flex;align-items:center;gap:8px">
-              <span>📐</span> Technical Specifications & Dimensions
-            </span>
-            <span class="acc-icon" style="font-size:18px;font-weight:700">▾</span>
+            <span>📐 Size & Specs</span><span class="acc-icon" style="font-size:18px;font-weight:700">▾</span>
           </summary>
           <div style="padding:16px;border-top:1.5px solid var(--ink)">
             <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;font-size:13.5px">
+              {%- assign spec_keys = 'capacity,height,width,weight_per_glass,material,care,set_sizes,model_number' | split: ',' -%}
+              {%- assign spec_labels = 'Capacity (each),Height,Width,Weight (each),Material,Care,Sold In,Model' | split: ',' -%}
+              {% for k in spec_keys %}
+                {%- assign val = mf[k].value -%}
+                {% if val != blank %}
+                  <div style="background:var(--paper);padding:10px 12px;border:1px solid var(--rule);border-radius:6px;min-width:0">
+                    <span style="color:var(--muted);display:block;font-size:11px;text-transform:uppercase;font-weight:700;letter-spacing:0.04em">{{ spec_labels[forloop.index0] }}</span>
+                    <b style="font-size:13.5px;color:var(--ink);overflow-wrap:anywhere">{{ val }}</b>
+                  </div>
+                {% endif %}
+              {% endfor %}
               <div style="background:var(--paper);padding:10px 12px;border:1px solid var(--rule);border-radius:6px">
-                <span style="color:var(--muted);display:block;font-size:11px;text-transform:uppercase;font-weight:700;letter-spacing:0.04em">Model SKU</span>
-                <b style="font-size:14px;color:var(--ink)">{{ product.variants.first.sku }}</b>
-              </div>
-              <div style="background:var(--paper);padding:10px 12px;border:1px solid var(--rule);border-radius:6px">
-                <span style="color:var(--muted);display:block;font-size:11px;text-transform:uppercase;font-weight:700;letter-spacing:0.04em">Capacity</span>
-                <b style="font-size:14px;color:var(--ink)">{{ product.title | split: 'ml' | first | split: ' ' | last | default: 'Standard' }} ml</b>
-              </div>
-              <div style="background:var(--paper);padding:10px 12px;border:1px solid var(--rule);border-radius:6px">
-                <span style="color:var(--muted);display:block;font-size:11px;text-transform:uppercase;font-weight:700;letter-spacing:0.04em">Material Composition</span>
-                <b style="font-size:13.5px;color:var(--ink)">100% High Borosilicate (3.3 Linear Expansion)</b>
-              </div>
-              <div style="background:var(--paper);padding:10px 12px;border:1px solid var(--rule);border-radius:6px">
-                <span style="color:var(--muted);display:block;font-size:11px;text-transform:uppercase;font-weight:700;letter-spacing:0.04em">Thermal Tolerance</span>
-                <b style="font-size:13.5px;color:var(--ink)">-20°C to 150°C (-4°F to 302°F)</b>
-              </div>
-              <div style="background:var(--paper);padding:10px 12px;border:1px solid var(--rule);border-radius:6px">
-                <span style="color:var(--muted);display:block;font-size:11px;text-transform:uppercase;font-weight:700;letter-spacing:0.04em">Safety Standards</span>
-                <b style="font-size:13.5px;color:var(--ink)">Food Grade · Lead-Free · Cadmium-Free</b>
-              </div>
-              <div style="background:var(--paper);padding:10px 12px;border:1px solid var(--rule);border-radius:6px">
-                <span style="color:var(--muted);display:block;font-size:11px;text-transform:uppercase;font-weight:700;letter-spacing:0.04em">Manufacturing Origin</span>
-                <b style="font-size:13.5px;color:var(--ink)">R3 Exports Furnace, Agra, India</b>
+                <span style="color:var(--muted);display:block;font-size:11px;text-transform:uppercase;font-weight:700;letter-spacing:0.04em">Made In</span>
+                <b style="font-size:13.5px;color:var(--ink)">India</b>
               </div>
             </div>
           </div>
         </details>
 
-        <!-- Accordion 2: Thermal Shock & Daily Care -->
-        <details class="pdp-acc" style="background:#fff;border:2px solid var(--ink);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden;transition:all .2s ease">
+        <details class="pdp-acc" style="background:#fff;border:2px solid var(--ink);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden">
           <summary style="padding:16px;font:700 15px var(--f-head);cursor:pointer;display:flex;justify-content:space-between;align-items:center;background:var(--cloud);user-select:none">
-            <span style="display:flex;align-items:center;gap:8px">
-              <span>☕</span> Heat Performance & Care Guide
-            </span>
-            <span class="acc-icon" style="font-size:18px;font-weight:700">▾</span>
+            <span>📦 Shipping & Breakage</span><span class="acc-icon" style="font-size:18px;font-weight:700">▾</span>
           </summary>
           <div style="padding:16px;border-top:1.5px solid var(--ink);font-size:14px;line-height:1.6;color:var(--ink)">
             <ul style="padding-left:18px;margin:0;display:flex;flex-direction:column;gap:8px">
-              <li><strong>Hot + Cold Safe:</strong> Pour boiling espresso (100°C) directly over freezing ice cubes (-20°C) without any risk of thermal shock cracking.</li>
-              <li><strong>Microwave Safe:</strong> Reheat beverages safely. Borosilicate does not absorb radiation or leach chemicals.</li>
-              <li><strong>Dishwasher Proof:</strong> Commercial and domestic dishwasher safe on any cycle. Retains crystal-clear optical brilliance.</li>
-              <li><strong>Artisanal Furnace Craft:</strong> Each glass is hand-blown by master glassworkers in Agra; subtle organic variations reflect genuine handmade craft.</li>
-            </ul>
-          </div>
-        </details>
-
-        <!-- Accordion 3: Packaging, US Shipping & Guarantee -->
-        <details class="pdp-acc" style="background:#fff;border:2px solid var(--ink);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden;transition:all .2s ease">
-          <summary style="padding:16px;font:700 15px var(--f-head);cursor:pointer;display:flex;justify-content:space-between;align-items:center;background:var(--cloud);user-select:none">
-            <span style="display:flex;align-items:center;gap:8px">
-              <span>📦</span> Packaging, Delivery & Replacement Guarantee
-            </span>
-            <span class="acc-icon" style="font-size:18px;font-weight:700">▾</span>
-          </summary>
-          <div style="padding:16px;border-top:1.5px solid var(--ink);font-size:14px;line-height:1.6;color:var(--ink)">
-            <ul style="padding-left:18px;margin:0;display:flex;flex-direction:column;gap:8px">
-              <li><strong>Drop-Tested Packaging:</strong> Packaged in custom shock-absorbing recycled honeycomb foam engineered to survive standard logistics handling.</li>
-              <li><strong>Free US Shipping:</strong> Free standard shipping across the United States on all orders over $75 (delivered in 3–5 business days).</li>
-              <li><strong>100% Free Breakage Replacement:</strong> If a glass arrives damaged in transit, simply send us a quick photo within 30 days and we will ship a replacement immediately, zero questions asked.</li>
-              <li><strong>B2B Trade & Hospitality:</strong> Master carton quantities available for bars, cafes, and bulk commercial export inquiries.</li>
+              <li><strong>Free US shipping</strong> on orders over $75. Delivery estimate shown at checkout.</li>
+              <li><strong>Breakage replacement:</strong> if a glass arrives broken, send us a photo and we'll replace it.</li>
             </ul>
           </div>
         </details>
       </div>
-
     </div>
   </div>
 </section>
 
+<script id="dgVariantsJson" type="application/json">
+  [{%- for v in product.variants -%}{"id":{{ v.id }},"options":{{ v.options | json }},"price":{{ v.price }},"compare":{{ v.compare_at_price | default: 0 }},"sku":{{ v.sku | json }},"available":{{ v.available }},"img":{% if v.featured_image %}{{ v.featured_image | image_url: width: 1000 | json }}{% else %}null{% endif %}}{% unless forloop.last %},{% endunless %}{%- endfor -%}]
+</script>
 <script>
-document.addEventListener('DOMContentLoaded', function() {
-  const mainImg = document.getElementById('dgMainImg');
-  const qtyInput = document.getElementById('dgPackQtyInput');
-  const buyTotal = document.getElementById('dgBuyTotal');
-  const priceMain = document.getElementById('dgPriceMain');
-
-  const unitPrice = {{ current_price }};
-
-  function formatUSD(num) {
-    return '$' + Math.round(num);
+document.addEventListener('DOMContentLoaded', function () {
+  var variants = JSON.parse(document.getElementById('dgVariantsJson').textContent);
+  var setIndex = {{ set_index | default: -1 }};
+  var moneyFmt = {{ shop.money_format | json }};
+  var $ = function (id) { return document.getElementById(id); };
+  function money(cents) {
+    var amt = (cents / 100).toFixed(2);
+    return moneyFmt.replace(/\{\{\s*\w+\s*\}\}/, amt);
   }
+  function selected() {
+    return Array.prototype.map.call(document.querySelectorAll('.dg-opt'), function (fs) {
+      var c = fs.querySelector('input:checked'); return c ? c.value : null;
+    });
+  }
+  function paint(group) {
+    group.querySelectorAll('label').forEach(function (l) {
+      var on = l.querySelector('input').checked;
+      l.classList.toggle('on', on);
+      l.style.borderColor = on ? 'var(--ink)' : 'var(--rule)';
+      l.style.background = on ? 'var(--lime-t)' : '#fff';
+    });
+    var c = group.querySelector('input:checked');
+    var lab = group.querySelector('.dg-opt-val'); if (lab && c) lab.textContent = c.value;
+  }
+  function update() {
+    var sel = selected();
+    var v = variants.find(function (x) { return x.options.every(function (o, i) { return o === sel[i]; }); });
+    var btn = $('dgBuyBtn');
+    if (!v) { btn.disabled = true; $('dgBuyLabel').textContent = 'Unavailable'; return; }
+    $('dgVariantId').value = v.id;
+    $('dgPriceMain').textContent = money(v.price);
+    $('dgBuyTotal').textContent = money(v.price);
+    $('dgSku').textContent = v.sku || '';
+    var cmp = $('dgPriceCompare');
+    if (v.compare > v.price) { cmp.textContent = money(v.compare); cmp.style.display = ''; } else { cmp.style.display = 'none'; }
+    var n = setIndex >= 0 ? parseInt((v.options[setIndex].match(/\d+/) || [0])[0], 10) : 0;
+    $('dgPerGlass').textContent = n > 1 ? money(Math.round(v.price / n)) + ' per glass' : '';
+    btn.disabled = !v.available;
+    $('dgBuyLabel').textContent = v.available ? 'Add to Bag' : 'Sold Out';
+    if (v.img && $('dgMainImg')) $('dgMainImg').src = v.img;
+    var url = new URL(window.location.href); url.searchParams.set('variant', v.id);
+    window.history.replaceState({}, '', url.toString());
+  }
+  document.querySelectorAll('.dg-opt').forEach(function (fs) {
+    fs.addEventListener('change', function () { paint(fs); update(); });
+  });
+  update();
 
-  // Pack selector interactions
-  document.querySelectorAll('input[name="pack_radio"]').forEach(function(radio) {
-    radio.addEventListener('change', function() {
-      document.querySelectorAll('.pack-card').forEach(c => {
-        c.classList.remove('on');
-        c.style.background = '#fff';
-        c.style.borderColor = 'var(--rule)';
-      });
-      const card = radio.closest('.pack-card');
-      card.classList.add('on');
-      card.style.background = 'var(--lime-t)';
-      card.style.borderColor = 'var(--ink)';
-
-      const qty = parseInt(radio.value, 10);
-      if (qtyInput) qtyInput.value = qty;
-
-      let discount = 1.0;
-      if (qty === 2) discount = 0.95;
-      else if (qty === 4) discount = 0.90;
-      else if (qty === 12) discount = 0.85;
-
-      const totalCost = Math.round(unitPrice * qty * discount);
-      if (buyTotal) buyTotal.textContent = formatUSD(totalCost);
-      if (priceMain) priceMain.textContent = formatUSD(totalCost);
+  document.querySelectorAll('.g-thumb').forEach(function (thumb) {
+    thumb.addEventListener('click', function () {
+      document.querySelectorAll('.g-thumb').forEach(function (t) { t.style.borderColor = 'var(--rule)'; t.classList.remove('on'); });
+      thumb.style.borderColor = 'var(--ink)'; thumb.classList.add('on');
+      if ($('dgMainImg')) { $('dgMainImg').src = thumb.dataset.img; $('dgMainImg').alt = thumb.dataset.alt || ''; }
     });
   });
 
-  // Gallery Thumbnails
-  document.querySelectorAll('.g-thumb').forEach(function(thumb) {
-    thumb.addEventListener('click', function() {
-      document.querySelectorAll('.g-thumb').forEach(t => {
-        t.style.borderColor = 'var(--rule)';
-        t.classList.remove('on');
-      });
-      thumb.style.borderColor = 'var(--ink)';
-      thumb.classList.add('on');
-      if (mainImg && thumb.dataset.img) {
-        mainImg.src = thumb.dataset.img;
-      }
-    });
+  var form = $('dgAddToCartForm');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var sel = selected().filter(Boolean).join(' / ');
+    var meta = {
+      title: {{ product.title | json }} + (sel ? ' · ' + sel : ''),
+      price: $('dgBuyTotal').textContent,
+      img: $('dgMainImg') ? $('dgMainImg').src : '',
+      sku: $('dgSku').textContent
+    };
+    if (window.dgAddToCart) { window.dgAddToCart($('dgVariantId').value, 1, meta, $('dgBuyBtn')); }
+    else { form.submit(); }
   });
-
-  // Add to cart form AJAX handler
-  const form = document.getElementById('dgAddToCartForm');
-  const buyBtn = document.getElementById('dgBuyBtn');
-  if (form) {
-    form.addEventListener('submit', function(e) {
-      e.preventDefault();
-      const variantId = document.getElementById('dgVariantId')?.value || '{{ product.variants.first.id }}';
-      const quantity = parseInt(qtyInput ? qtyInput.value : 1, 10);
-      const title = "{{ product.title | escape }}";
-      const price = buyTotal ? buyTotal.textContent : formatUSD(unitPrice);
-      const img = "{% if product.featured_image %}{{ product.featured_image | image_url: width: 360 }}{% else %}{{ 'r3-r3co240.webp' | asset_url }}{% endif %}";
-      const sku = "{{ product.variants.first.sku }}";
-
-      if (window.dgAddToCart) {
-        window.dgAddToCart(variantId, quantity, { title, price, img, sku }, buyBtn);
-      } else {
-        form.submit();
-      }
-    });
-  }
 });
 </script>
 
 <script type="application/ld+json">
 {
   "@context": "https://schema.org/",
-  "@type": "Product",
+  "@type": "ProductGroup",
   "name": {{ product.title | json }},
-  "image": [
-    {% if product.featured_image %}
-      {{ product.featured_image | image_url: width: 800 | json }}
-    {% else %}
-      {{ 'r3-r3co240.webp' | asset_url | json }}
-    {% endif %}
-  ],
-  "description": {{ product.description | strip_html | truncatewords: 35 | default: "Handcrafted high borosilicate glassware engineered for thermal shock resistance from -20°C to 150°C. 100% lead-free, cadmium-free, California Prop 65 and FDA food contact safe." | json }},
-  "sku": {{ product.selected_or_first_available_variant.sku | default: product.variants.first.sku | default: 'DG-BORO' | json }},
-  "mpn": {{ product.selected_or_first_available_variant.sku | default: product.variants.first.sku | default: 'DG-BORO' | json }},
-  "brand": {
-    "@type": "Brand",
-    "name": {{ product.vendor | default: "Drunken Glass" | json }}
-  },
-  "offers": {
-    "@type": "Offer",
-    "url": {{ shop.url | append: product.url | json }},
-    "priceCurrency": "USD",
-    "price": "{{ current_price }}.00",
-    "priceValidUntil": "2027-12-31",
-    "itemCondition": "https://schema.org/NewCondition",
-    "availability": {% if product.available %}"https://schema.org/InStock"{% else %}"https://schema.org/OutOfStock"{% endif %},
-    "shippingDetails": {
-      "@type": "OfferShippingDetails",
-      "shippingRate": {
-        "@type": "MonetaryAmount",
-        "value": "0",
-        "currency": "USD"
-      },
-      "shippingDestination": {
-        "@type": "DefinedRegion",
-        "addressCountry": "US"
-      },
-      "deliveryTime": {
-        "@type": "ShippingDeliveryTime",
-        "handlingTime": {
-          "@type": "QuantitativeValue",
-          "minValue": 0,
-          "maxValue": 1,
-          "unitCode": "d"
-        },
-        "transitTime": {
-          "@type": "QuantitativeValue",
-          "minValue": 3,
-          "maxValue": 5,
-          "unitCode": "d"
-        }
+  "description": {{ product.description | strip_html | strip_newlines | truncate: 300 | json }},
+  "url": {{ shop.url | append: product.url | json }},
+  "brand": { "@type": "Brand", "name": {{ product.vendor | default: 'Drunken Glass' | json }} },
+  "productGroupID": {{ product.id | json }},
+  {% if mf.google_product_category.value != blank %}"category": {{ mf.google_product_category.value | json }},{% endif %}
+  {% if product.featured_image %}"image": [{{ product.featured_image | image_url: width: 1200 | prepend: 'https:' | json }}],{% endif %}
+  "variesBy": [{% for opt in product.options %}{% assign o = opt | downcase %}{% if o == 'color' %}"https://schema.org/color"{% else %}"https://schema.org/size"{% endif %}{% unless forloop.last %},{% endunless %}{% endfor %}],
+  "hasVariant": [
+    {%- for v in product.variants -%}
+    {
+      "@type": "Product",
+      "sku": {{ v.sku | json }},
+      "name": {{ product.title | append: ' - ' | append: v.title | json }},
+      {% if v.barcode != blank %}"gtin": {{ v.barcode | json }},{% endif %}
+      {% if v.featured_image %}"image": {{ v.featured_image | image_url: width: 1200 | prepend: 'https:' | json }},{% endif %}
+      "offers": {
+        "@type": "Offer",
+        "url": {{ shop.url | append: v.url | json }},
+        "priceCurrency": {{ cart.currency.iso_code | json }},
+        "price": {{ v.price | divided_by: 100.0 | json }},
+        "itemCondition": "https://schema.org/NewCondition",
+        "availability": {% if v.available %}"https://schema.org/InStock"{% else %}"https://schema.org/OutOfStock"{% endif %}
       }
-    },
-    "hasMerchantReturnPolicy": {
-      "@type": "MerchantReturnPolicy",
-      "applicableCountry": "US",
-      "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
-      "merchantReturnDays": 30,
-      "returnMethod": "https://schema.org/ReturnByMail",
-      "returnFees": "https://schema.org/FreeReturn"
-    }
-  }
+    }{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  ]
 }
 </script>
 

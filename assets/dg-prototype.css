@@ -1093,3 +1093,41 @@ aside.drawer.open,.dg-drawer.open,.drawer.open{transform:none}
     font-size: 12px !important;
   }
 }
+
+/* ==========================================================================
+   PHOTO FIT (Dec 2026): product images are full 4:5 branded photos, not
+   transparent cut-outs, so every frame shows them edge-to-edge (cover).
+   ========================================================================== */
+.pmedia{aspect-ratio:4/5!important;padding:0!important;display:block!important}
+.pmedia img,.pmedia .pcard-img{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;margin:0!important;z-index:0}
+.pmedia>:not(img){position:absolute;z-index:1}
+.pmedia>.badge{top:10px;left:10px}
+
+.cat .art{height:auto!important;aspect-ratio:4/5;padding:0!important;display:block!important;overflow:hidden}
+.cat .art img{display:block;width:100%!important;height:100%!important;max-height:none!important;object-fit:cover!important}
+
+/* Bento tiles: photo as full background, title on a sticker label */
+.era .art{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;right:auto!important;bottom:auto!important;z-index:0;display:block!important}
+.era .art img{width:100%!important;height:100%!important;object-fit:cover!important;display:block}
+.era>div:first-child{position:relative;z-index:1;align-self:flex-start;max-width:88%;background:var(--bg);color:var(--fg);border:2px solid var(--ink);border-radius:var(--r);padding:10px 12px;box-shadow:3px 3px 0 var(--ink)}
+.era>div:first-child b{font-size:clamp(20px,2vw,28px)}
+.era.big>div:first-child b{font-size:clamp(32px,3.4vw,48px)}
+.era:not(.big) p{display:none}
+.era .count{position:relative;z-index:1;align-self:flex-start;background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:4px 10px}
+
+/* Build-a-set teaser slots + build-a-set picker */
+.bset-slot{position:relative;padding:0!important;overflow:hidden;border-style:solid!important}
+.bset-slot img{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:cover!important;margin:0!important}
+.bset-slot .mono{position:absolute;left:8px;bottom:8px;background:var(--paper);border:1.5px solid var(--ink);border-radius:999px;padding:2px 8px}
+
+/* Small thumbnails (mega menu, cart, gifting tiles, quiz result) */
+.mcol img{width:56px!important;height:70px!important;border-radius:6px;border:1.5px solid var(--ink);object-fit:cover!important}
+#dgCartDrawer img,#dgAddedDrawer img{object-fit:cover!important}
+#resImg{width:100%!important;max-width:240px;height:auto!important;aspect-ratio:4/5;object-fit:cover!important;border:2px solid var(--ink);border-radius:var(--r)}
+#dg-quiz .quiz-l .sub{color:rgba(255,255,255,.85)}
+
+@media (max-width:760px){
+  .pmedia{aspect-ratio:4/5!important}
+  .pmedia img{max-height:none!important;width:100%!important}
+  .era .art{height:100%!important}
+}

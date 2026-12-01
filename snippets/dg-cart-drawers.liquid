@@ -40,7 +40,7 @@
     <div id="dgCartItemsList" style="display:{% if cart.item_count > 0 %}flex{% else %}none{% endif %};flex-direction:column;gap:14px;margin-bottom:18px;width:100%">
       {% for item in cart.items %}
         <div class="cart-item-row" data-key="{{ item.key }}" style="display:flex;gap:12px;align-items:center;border-bottom:1.5px solid var(--hair);padding-bottom:14px;padding-right:10px;width:100%;min-width:0;box-sizing:border-box">
-          <img src="{{ item.image | image_url: width: 120 }}" alt="{{ item.title | escape }}" width="56" height="70" style="border-radius:4px;border:1.5px solid var(--rule);flex-shrink:0;object-fit:contain">
+          <img src="{{ item.image | image_url: width: 120 }}" alt="{{ item.title | escape }}" width="56" height="70" style="border-radius:4px;border:1.5px solid var(--rule);flex-shrink:0;object-fit:cover">
           <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px">
             <h4 style="font:700 15px var(--f-head);margin:0;line-height:1.25">{{ item.product.title }}</h4>
             <span style="font-size:13px;color:var(--muted)">{{ item.variant.title }}</span>
@@ -76,7 +76,7 @@
               {% assign cross_var = cross_prod.selected_or_first_available_variant %}
               <div style="display:flex;align-items:center;justify-content:space-between;padding:10px;border:2px solid var(--rule);border-radius:var(--r);background:#fff;box-sizing:border-box">
                 <div style="display:flex;align-items:center;gap:10px;min-width:0">
-                  <img src="{{ cross_prod.featured_image | image_url: width: 80 }}" alt="{{ cross_prod.title | escape }}" width="40" height="40" style="flex-shrink:0;object-fit:contain">
+                  <img src="{{ cross_prod.featured_image | image_url: width: 80 }}" alt="{{ cross_prod.title | escape }}" width="40" height="40" style="flex-shrink:0;object-fit:cover">
                   <div style="min-width:0">
                     <b style="font-size:13px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ cross_prod.title }}</b>
                     <span class="price" style="font-size:13px">${{ cross_prod.price | divided_by: 100.0 | round }}</span>
@@ -271,7 +271,7 @@
               const variantName = (item.variant_title && item.variant_title !== 'Default Title') ? item.variant_title : 'Standard';
 
               row.innerHTML = `
-                <img src="${imgUrl}" alt="${item.product_title}" width="56" height="70" style="border-radius:4px;border:1.5px solid var(--rule);flex-shrink:0;object-fit:contain">
+                <img src="${imgUrl}" alt="${item.product_title}" width="56" height="70" style="border-radius:4px;border:1.5px solid var(--rule);flex-shrink:0;object-fit:cover">
                 <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px">
                   <h4 style="font:700 15px var(--f-head);margin:0;line-height:1.25">${item.product_title}</h4>
                   <span style="font-size:13px;color:var(--muted)">${variantName}</span>
@@ -328,8 +328,7 @@
 
     let origText = '';
     if (triggerBtn) {
-      origText = triggerBtn.textContent;
-      triggerBtn.dataset.originalText = origText;
+      origText = triggerBtn.innerHTML;
       triggerBtn.disabled = true;
       triggerBtn.textContent = 'Adding...';
     }
@@ -360,7 +359,7 @@
         triggerBtn.textContent = '✓ Added';
         setTimeout(() => {
           triggerBtn.disabled = false;
-          triggerBtn.textContent = triggerBtn.dataset.originalText || origText || 'Add to Bag';
+          triggerBtn.innerHTML = origText || 'Add to Bag';
         }, 1600);
       }
 
@@ -374,7 +373,7 @@
       console.error('Error in dgAddToCart:', err);
       if (triggerBtn) {
         triggerBtn.disabled = false;
-        triggerBtn.textContent = triggerBtn.dataset.originalText || 'Add to Bag';
+        triggerBtn.innerHTML = origText || 'Add to Bag';
       }
       alert('Unable to add item to bag. Please try again.');
     });
@@ -448,9 +447,12 @@
         }
       }
 
-      // Fallback default variant (R3 Cocktail Coupe) if completely unmatched
+      // No variant found: open the product page instead of adding a wrong item
       if (!variantId) {
-        variantId = '68123652259949';
+        const link = card && card.querySelector('a[href*="/products/"]');
+        if (link) { window.location.href = link.getAttribute('href'); }
+        else { console.warn('dgAddToCart: no variant id for this button'); }
+        return;
       }
 
       // Metadata extraction

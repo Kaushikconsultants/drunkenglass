@@ -10,10 +10,19 @@
         "heading": "from furnace to your shelf",
         "subheading": "how a drunken glass gets made. no shortcuts, no thin fragile glass."
       }
+    },
+    "related": {
+      "type": "dg-related-products",
+      "settings": {
+        "heading": "You May Also Like",
+        "subheading": "More shapes from the same shelf.",
+        "limit": 4
+      }
     }
   },
   "order": [
     "main_product",
+    "related",
     "story_rows"
   ]
 }

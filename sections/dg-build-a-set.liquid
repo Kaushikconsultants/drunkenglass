@@ -17,9 +17,9 @@
           <div class="pmedia" style="--bg:{% cycle '#f8fac4', '#dfe8ff', '#ffe1e8', '#f2f1f0' %}">
             <span class="count-badge" style="display:none;position:absolute;top:10px;right:10px;background:var(--ink);color:#fff;border-radius:50%;width:26px;height:26px;font:700 12px var(--f-mono);align-items:center;justify-content:center">0</span>
             {% if product.featured_image %}
-              <img src="{{ product.featured_image | image_url: width: 320 }}" alt="{{ product.title | escape }}" width="180" height="220" loading="lazy" style="object-fit:contain">
+              <img src="{{ product.featured_image | image_url: width: 320 }}" alt="{{ product.title | escape }}" width="180" height="220" loading="lazy" style="object-fit:cover">
             {% else %}
-              <img src="{{ 'r3-r3tu113.webp' | asset_url }}" alt="{{ product.title | escape }}" width="180" height="220" loading="lazy" style="object-fit:contain">
+              <img src="{{ 'r3-r3tu113.webp' | asset_url }}" alt="{{ product.title | escape }}" width="180" height="220" loading="lazy" style="object-fit:cover">
             {% endif %}
           </div>
           <div class="pinfo">
@@ -96,7 +96,7 @@ document.addEventListener('DOMContentLoaded', function() {
         counts[item.handle] = (counts[item.handle] || 0) + 1;
 
         slot.innerHTML = `
-          <img src="${item.img}" alt="${item.title}" width="60" height="70" style="object-fit:contain">
+          <img src="${item.img}" alt="${item.title}" width="60" height="70" style="object-fit:cover">
           <button type="button" class="remove-slot" data-idx="${idx}" style="position:absolute;top:4px;right:4px;background:var(--ink);color:#fff;border-radius:50%;width:20px;height:20px;border:0;display:flex;align-items:center;justify-content:center;font-size:12px;cursor:pointer" aria-label="Remove item">✕</button>
         `;
         slot.style.borderStyle = 'solid';

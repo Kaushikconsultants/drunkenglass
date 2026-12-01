@@ -18,9 +18,9 @@
       <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:24px">
         {% assign p_host = collections['tumblers'].products.first | default: collections['all'].products.first %}
         {% if p_host.featured_image %}
-          <img src="{{ p_host.featured_image | image_url: width: 220 }}" alt="{{ p_host.title | escape }}" width="90" height="110" loading="lazy" style="object-fit:contain">
+          <img src="{{ p_host.featured_image | image_url: width: 220 }}" alt="{{ p_host.title | escape }}" width="90" height="110" loading="lazy" style="object-fit:cover">
         {% else %}
-          <img src="{{ 'r3-r3tu113.webp' | asset_url }}" alt="Host Gift" width="90" height="110" loading="lazy" style="object-fit:contain">
+          <img src="{{ 'r3-r3tu113.webp' | asset_url }}" alt="Host Gift" width="90" height="110" loading="lazy" style="object-fit:cover">
         {% endif %}
         <span class="btn btn-ink sm">Shop Host Picks</span>
       </div>
@@ -36,9 +36,9 @@
       <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:24px">
         {% assign p_bestie = collections['cocktail-glasses'].products.first | default: collections['all'].products[1] %}
         {% if p_bestie.featured_image %}
-          <img src="{{ p_bestie.featured_image | image_url: width: 220 }}" alt="{{ p_bestie.title | escape }}" width="90" height="110" loading="lazy" style="object-fit:contain">
+          <img src="{{ p_bestie.featured_image | image_url: width: 220 }}" alt="{{ p_bestie.title | escape }}" width="90" height="110" loading="lazy" style="object-fit:cover">
         {% else %}
-          <img src="{{ 'r3-r3co240.webp' | asset_url }}" alt="Bestie Gift" width="90" height="110" loading="lazy" style="object-fit:contain">
+          <img src="{{ 'r3-r3co240.webp' | asset_url }}" alt="Bestie Gift" width="90" height="110" loading="lazy" style="object-fit:cover">
         {% endif %}
         <span class="btn btn-ink sm">Shop Bestie Picks</span>
       </div>
@@ -54,9 +54,9 @@
       <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:24px">
         {% assign p_couple = collections['mugs'].products.first | default: collections['all'].products[2] %}
         {% if p_couple.featured_image %}
-          <img src="{{ p_couple.featured_image | image_url: width: 220 }}" alt="{{ p_couple.title | escape }}" width="90" height="110" loading="lazy" style="object-fit:contain">
+          <img src="{{ p_couple.featured_image | image_url: width: 220 }}" alt="{{ p_couple.title | escape }}" width="90" height="110" loading="lazy" style="object-fit:cover">
         {% else %}
-          <img src="{{ 'r3-r3tc117.webp' | asset_url }}" alt="Couple Gift" width="90" height="110" loading="lazy" style="object-fit:contain">
+          <img src="{{ 'r3-r3tc117.webp' | asset_url }}" alt="Couple Gift" width="90" height="110" loading="lazy" style="object-fit:cover">
         {% endif %}
         <span class="btn btn-ink sm">Shop Pairs</span>
       </div>

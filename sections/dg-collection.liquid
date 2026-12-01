@@ -2,7 +2,7 @@
   <!-- Page Header -->
   <header class="page-head" style="margin-bottom:24px">
     <h1 class="h2" id="dgShopTitle">{{ collection.title | default: 'Shop All Glasses' }}</h1>
-    <p class="sub" id="dgShopSub">{{ collection.description | default: 'Handcrafted Borosilicate Glassware from R3 Exports (Agra Furnace). Thermal shock resistant (-20°C to 150°C).' }}</p>
+    <p class="sub" id="dgShopSub">{{ collection.description | default: 'Handmade borosilicate glasses, mugs and stemware. Sold in sets of 2, 4 or 6.' }}</p>
   </header>
 
   <!-- Type Navigation Tabs -->
@@ -21,8 +21,8 @@
     <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
       <span style="font:700 13px var(--f-head)">Filter:</span>
       <button class="chip on" type="button" data-filter="all">All Items</button>
-      <button class="chip" type="button" data-filter="under30">Under $30</button>
-      <button class="chip" type="button" data-filter="under35">Under $35</button>
+      <button class="chip" type="button" data-filter="under30">Under $35</button>
+      <button class="chip" type="button" data-filter="under35">Under $50</button>
     </div>
 
     <!-- Count & Sort -->
@@ -31,7 +31,7 @@
         {% if collection.products.size > 0 %}
           {{ collection.products.size }} Products Available
         {% else %}
-          R3 Exports Catalog
+          Drunken Glass
         {% endif %}
       </span>
       <select id="dgSortSelect" class="btn sm" style="font-size:13px;padding:0 12px;background:#fff;cursor:pointer">
@@ -51,9 +51,9 @@
           <a class="pmedia" href="{{ product.url }}" style="--bg:#f8fac4" tabindex="-1">
             <span class="badge b-lime">{{ product.type | default: 'Borosilicate' }}</span>
             {% if product.featured_image %}
-              <img class="pcard-img" src="{{ product.featured_image | image_url: width: 360 }}" alt="{{ product.title | escape }}" width="240" height="300" loading="lazy" style="object-fit:contain">
+              <img class="pcard-img" src="{{ product.featured_image | image_url: width: 360 }}" alt="{{ product.title | escape }}" width="240" height="300" loading="lazy" style="object-fit:cover">
             {% else %}
-              <img class="pcard-img" src="{{ 'r3-r3tu113.webp' | asset_url }}" alt="{{ product.title | escape }}" width="240" height="300" loading="lazy" style="object-fit:contain">
+              <img class="pcard-img" src="{{ 'r3-r3tu113.webp' | asset_url }}" alt="{{ product.title | escape }}" width="240" height="300" loading="lazy" style="object-fit:cover">
             {% endif %}
           </a>
           <button class="heart" type="button" aria-label="Save to wishlist" data-wishlist="{{ product.handle }}">
@@ -61,15 +61,15 @@
           </button>
           <div class="pinfo">
             <a class="pname" href="{{ product.url }}">{{ product.title }}</a>
-            <span class="pmeta">SKU: {{ product.variants.first.sku }} · B2B Grade</span>
+            <span class="pmeta">{{ product.metafields.custom.capacity.value | default: product.type }} · {{ product.type }}</span>
             <div class="prow">
-              <span class="price">${{ product.price | divided_by: 100.0 | round }}</span>
+              <span class="price">{% if product.price_varies %}From {% endif %}{{ product.price | money }}</span>
               {% if product.compare_at_price > product.price %}
-                <span class="strike" style="font-size:13px;color:var(--muted);text-decoration:line-through;margin-left:6px">${{ product.compare_at_price | divided_by: 100.0 | round }}</span>
+                <span class="strike" style="font-size:13px;color:var(--muted);text-decoration:line-through;margin-left:6px">{{ product.compare_at_price | money }}</span>
               {% endif %}
             </div>
             <div class="pfoot">
-              <button class="qadd dg-add-btn full" type="button" data-variant-id="{{ product.variants.first.id }}" data-title="{{ product.title | escape }}" data-price="{{ product.price | divided_by: 100.0 | round }}" data-sku="{{ product.variants.first.sku }}" data-img="{% if product.featured_image %}{{ product.featured_image | image_url: width: 360 }}{% else %}{{ 'r3-r3tu113.webp' | asset_url }}{% endif %}">Add to Bag</button>
+              <button class="qadd dg-add-btn full" type="button" data-variant-id="{{ product.selected_or_first_available_variant.id }}" data-title="{{ product.title | escape }}" data-price="{{ featured_variant.price | money }}" data-sku="{{ product.variants.first.sku }}" data-img="{% if product.featured_image %}{{ product.featured_image | image_url: width: 360 }}{% else %}{{ 'r3-r3tu113.webp' | asset_url }}{% endif %}">Add to Bag</button>
             </div>
           </div>
         </article>
@@ -81,9 +81,9 @@
           <a class="pmedia" href="{{ product.url }}" style="--bg:#f8fac4" tabindex="-1">
             <span class="badge b-lime">{{ product.type | default: 'Borosilicate' }}</span>
             {% if product.featured_image %}
-              <img class="pcard-img" src="{{ product.featured_image | image_url: width: 360 }}" alt="{{ product.title | escape }}" width="240" height="300" loading="lazy" style="object-fit:contain">
+              <img class="pcard-img" src="{{ product.featured_image | image_url: width: 360 }}" alt="{{ product.title | escape }}" width="240" height="300" loading="lazy" style="object-fit:cover">
             {% else %}
-              <img class="pcard-img" src="{{ 'r3-r3tu113.webp' | asset_url }}" alt="{{ product.title | escape }}" width="240" height="300" loading="lazy" style="object-fit:contain">
+              <img class="pcard-img" src="{{ 'r3-r3tu113.webp' | asset_url }}" alt="{{ product.title | escape }}" width="240" height="300" loading="lazy" style="object-fit:cover">
             {% endif %}
           </a>
           <button class="heart" type="button" aria-label="Save to wishlist" data-wishlist="{{ product.handle }}">
@@ -91,15 +91,15 @@
           </button>
           <div class="pinfo">
             <a class="pname" href="{{ product.url }}">{{ product.title }}</a>
-            <span class="pmeta">SKU: {{ featured_variant.sku | default: 'B2B Grade' }} · Borosilicate</span>
+            <span class="pmeta">{{ product.metafields.custom.capacity.value | default: product.type }} · {{ product.type }}</span>
             <div class="prow">
-              <span class="price">${{ product.price | divided_by: 100.0 | round }}</span>
+              <span class="price">{% if product.price_varies %}From {% endif %}{{ product.price | money }}</span>
               {% if product.compare_at_price > product.price %}
-                <span class="strike" style="font-size:13px;color:var(--muted);text-decoration:line-through;margin-left:6px">${{ product.compare_at_price | divided_by: 100.0 | round }}</span>
+                <span class="strike" style="font-size:13px;color:var(--muted);text-decoration:line-through;margin-left:6px">{{ product.compare_at_price | money }}</span>
               {% endif %}
             </div>
             <div class="pfoot">
-              <button class="qadd dg-add-btn full" type="button" data-variant-id="{{ featured_variant.id }}" data-title="{{ product.title | escape }}" data-price="{{ product.price | divided_by: 100.0 | round }}" data-sku="{{ featured_variant.sku }}" data-img="{% if product.featured_image %}{{ product.featured_image | image_url: width: 360 }}{% else %}{{ 'r3-r3tu113.webp' | asset_url }}{% endif %}">Add to Bag</button>
+              <button class="qadd dg-add-btn full" type="button" data-variant-id="{{ featured_variant.id }}" data-title="{{ product.title | escape }}" data-price="{{ featured_variant.price | money }}" data-sku="{{ featured_variant.sku }}" data-img="{% if product.featured_image %}{{ product.featured_image | image_url: width: 360 }}{% else %}{{ 'r3-r3tu113.webp' | asset_url }}{% endif %}">Add to Bag</button>
             </div>
           </div>
         </article>
@@ -130,14 +130,14 @@ document.addEventListener('DOMContentLoaded', function() {
         }
 
         if (filter === 'under30') {
-          if (price <= 30) {
+          if (price <= 35) {
             card.style.display = '';
             visible++;
           } else {
             card.style.display = 'none';
           }
         } else if (filter === 'under35') {
-          if (price <= 35) {
+          if (price <= 50) {
             card.style.display = '';
             visible++;
           } else {

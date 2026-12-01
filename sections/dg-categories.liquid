@@ -14,30 +14,23 @@
     {% for handle in cat_handles %}
       {% assign col = collections[handle] %}
       {% if col != blank %}
-        {% assign min_price = 999 %}
-        {% for p in col.products %}
-          {% assign p_dollars = p.price | divided_by: 100.0 | round %}
-          {% if p_dollars < min_price %}
-            {% assign min_price = p_dollars %}
-          {% endif %}
-        {% endfor %}
-        {% if min_price == 999 %}{% assign min_price = 24 %}{% endif %}
+        {%- assign min_price = col.products | map: 'price' | sort | first -%}
 
         <a class="cat" href="{{ col.url }}" style="--bg:{{ cat_colors[forloop.index0] }}">
           <div class="art">
             {% if col.image %}
-              <img src="{{ col.image | image_url: width: 260 }}" alt="{{ col.title | escape }}" width="130" height="160" loading="lazy" style="object-fit:contain;max-height:160px">
+              <img src="{{ col.image | image_url: width: 260 }}" alt="{{ col.title | escape }}" width="130" height="160" loading="lazy" style="object-fit:cover;max-height:160px">
             {% elsif col.products.first.featured_image %}
-              <img src="{{ col.products.first.featured_image | image_url: width: 260 }}" alt="{{ col.title | escape }}" width="130" height="160" loading="lazy" style="object-fit:contain;max-height:160px">
+              <img src="{{ col.products.first.featured_image | image_url: width: 260 }}" alt="{{ col.title | escape }}" width="130" height="160" loading="lazy" style="object-fit:cover;max-height:160px">
             {% else %}
-              <img src="{{ 'r3-r3tu113.webp' | asset_url }}" alt="{{ col.title | escape }}" width="130" height="160" loading="lazy" style="object-fit:contain;max-height:160px">
+              <img src="{{ 'r3-r3tu113.webp' | asset_url }}" alt="{{ col.title | escape }}" width="130" height="160" loading="lazy" style="object-fit:cover;max-height:160px">
             {% endif %}
           </div>
           <div class="lab">
             <b>{{ col.title }}</b>
             <small>{{ col.description | strip_html | truncatewords: 6 | default: 'Handcrafted Borosilicate' }}</small>
             <br>
-            <span class="price">From ${{ min_price }}</span>
+            <span class="price">From {{ min_price | money }}</span>
           </div>
         </a>
       {% endif %}

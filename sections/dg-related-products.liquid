@@ -1,0 +1,68 @@
+{%- comment -%}
+  Suggested products under the PDP. Picks products from the same type collection first
+  (glasses / mugs / stemware / goblets / carafes), then fills from the configured fallback.
+{%- endcomment -%}
+{%- if product -%}
+  {%- assign type_handle = product.type | handleize -%}
+  {%- assign pool_a = collections[type_handle].products -%}
+  {%- assign fallback = section.settings.fallback_collection | default: collections['all'] -%}
+  {%- assign limit = section.settings.limit | default: 4 -%}
+  {%- assign shown = 0 -%}
+  {%- capture picked_handles -%},{{ product.handle }},{%- endcapture -%}
+
+  <section class="sec wrap" id="dg-related-{{ section.id }}">
+    <div class="sec-head" style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:20px">
+      <div>
+        <h2 class="h2">{{ section.settings.heading }}</h2>
+        {% if section.settings.subheading != blank %}<p class="sub">{{ section.settings.subheading }}</p>{% endif %}
+      </div>
+      <a class="link" href="{{ collections[type_handle].url | default: routes.all_products_collection_url }}">See All {{ collections[type_handle].title | default: 'Glasses' }}</a>
+    </div>
+
+    <div class="grid-4" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px">
+      {%- for pass in (1..2) -%}
+        {%- if pass == 1 -%}{%- assign pool = pool_a -%}{%- else -%}{%- assign pool = fallback.products -%}{%- endif -%}
+        {%- for rp in pool -%}
+          {%- if shown >= limit -%}{%- break -%}{%- endif -%}
+          {%- capture key -%},{{ rp.handle }},{%- endcapture -%}
+          {%- if picked_handles contains key or rp.available == false -%}{%- continue -%}{%- endif -%}
+          {%- capture picked_handles -%}{{ picked_handles }}{{ rp.handle }},{%- endcapture -%}
+          {%- assign shown = shown | plus: 1 -%}
+          {%- assign rv = rp.selected_or_first_available_variant -%}
+          <article class="pcard" data-handle="{{ rp.handle }}" data-price="{{ rp.price | divided_by: 100.0 | round }}">
+            <a class="pmedia" href="{{ rp.url }}" style="--bg:{% cycle 'rel': '#dfe8ff', '#f8fac4', '#ffe1e8', '#f2f1f0' %}" tabindex="-1">
+              <span class="badge b-blue">{{ rp.type }}</span>
+              {% if rp.featured_image %}
+                <img class="pcard-img" src="{{ rp.featured_image | image_url: width: 500 }}" srcset="{{ rp.featured_image | image_url: width: 360 }} 360w, {{ rp.featured_image | image_url: width: 600 }} 600w" sizes="(max-width: 760px) 70vw, 25vw" alt="{{ rp.featured_image.alt | default: rp.title | escape }}" width="400" height="500" loading="lazy">
+              {% endif %}
+            </a>
+            <div class="pinfo">
+              <a class="pname" href="{{ rp.url }}">{{ rp.title }}</a>
+              <span class="pmeta">{{ rp.metafields.custom.capacity.value | default: rp.type }}</span>
+              <div class="prow">
+                <span class="price">{% if rp.price_varies %}From {% endif %}{{ rp.price | money }}</span>
+              </div>
+              <div class="pfoot">
+                <span style="font-size:12px;font-weight:700;color:var(--ink)">{{ rp.metafields.custom.set_sizes.value | default: 'Set of 2' | replace: 'Set of ', '' | replace: ', ', ' · ' | prepend: 'Sets of ' }}</span>
+                <button class="qadd dg-add-btn" type="button" data-variant-id="{{ rv.id }}" data-title="{{ rp.title | escape }} · {{ rv.title | escape }}" data-price="{{ rv.price | money }}" data-sku="{{ rv.sku }}" data-img="{{ rp.featured_image | image_url: width: 300 }}">Add to Bag</button>
+              </div>
+            </div>
+          </article>
+        {%- endfor -%}
+      {%- endfor -%}
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "DG Suggested Products",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "You May Also Like" },
+    { "type": "text", "id": "subheading", "label": "Subheading", "default": "More shapes from the same shelf." },
+    { "type": "collection", "id": "fallback_collection", "label": "Fallback collection" },
+    { "type": "range", "id": "limit", "label": "Products to show", "min": 2, "max": 8, "step": 1, "default": 4 }
+  ],
+  "presets": [{ "name": "DG Suggested Products" }]
+}
+{% endschema %}

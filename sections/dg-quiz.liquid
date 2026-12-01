@@ -83,14 +83,14 @@
       <div class="quiz-res" id="quizResultCard" style="display:none">
         <div class="pcard" style="background:#fff;border:2px solid var(--ink);border-radius:var(--r);box-shadow:var(--sh);padding:20px;text-align:center">
           <span class="badge b-lime" style="position:static;display:inline-block;margin-bottom:12px">Your Soulmate Glass</span>
-          <img id="resImg" src="{{ 'r3-r3co240.webp' | asset_url }}" alt="Result Glass" width="200" height="240" style="margin:0 auto 16px;display:block;object-fit:contain">
-          <h3 id="resTitle" style="font:700 24px var(--f-head);margin-bottom:6px">R3 Cocktail Coupe 280ml</h3>
-          <p id="resSub" style="color:var(--muted);font-size:14px;margin-bottom:16px">Handcrafted Borosilicate Glassware by R3 Exports.</p>
+          <img id="resImg" src="{{ 'r3-r3co240.webp' | asset_url }}" alt="Result Glass" width="200" height="240" style="margin:0 auto 16px;display:block;object-fit:cover">
+          <h3 id="resTitle" style="font:700 24px var(--f-head);margin-bottom:6px">Your Soulmate Glass</h3>
+          <p id="resSub" style="color:var(--muted);font-size:14px;margin-bottom:16px"></p>
           <div class="prow" style="justify-content:center;margin-bottom:20px">
             <span class="price" id="resPrice" style="font-size:24px">$38</span>
           </div>
           <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
-            <a class="btn btn-blue" id="resLink" href="/products/r3-vintage-borosilicate-cocktail-coupe-280ml-r3co240">See Details</a>
+            <a class="btn btn-blue" id="resLink" href="/collections/all">See Details</a>
             <button class="btn btn-lime" id="resRetake" type="button">Retake Quiz</button>
           </div>
         </div>
@@ -117,14 +117,41 @@ document.addEventListener('DOMContentLoaded', function() {
   let currentStep = 1;
   const scores = {};
 
-  const productData = {
-    'cherry-bomb': { title: 'R3 Cocktail Coupe 280ml', price: '$38', sub: 'Handcrafted Borosilicate Glassware by R3 Exports.', img: '{{ "r3-r3co240.webp" | asset_url }}', url: '/products/r3-vintage-borosilicate-cocktail-coupe-280ml-r3co240' },
-    'the-wobble': { title: 'R3 Fluted Tumbler 380ml', price: '$32', sub: '100% Thermal Shock Resistant Borosilicate Glass.', img: '{{ "r3-r3tu113.webp" | asset_url }}', url: '/products/r3-fluted-borosilicate-tumbler-glass-380ml-r3tu113' },
-    'heart-eyes-mug': { title: 'R3 Classic Coffee Mug 350ml', price: '$28', sub: 'Safe for boiling espresso and chai latte.', img: '{{ "r3-r3tc117.webp" | asset_url }}', url: '/products/r3-classic-borosilicate-coffee-mug-350ml-r3tc117' },
-    'starstruck-coupe': { title: 'R3 Stemmed Wine Glass 360ml', price: '$38', sub: 'Ultra-fine stem with balloon bowl.', img: '{{ "r3-r3wg237.webp" | asset_url }}', url: '/products/r3-stemmed-borosilicate-wine-glass-360ml-r3wg237' },
-    'cortado-glasses-set': { title: 'R3 Double Wall Glass 270ml', price: '$34', sub: 'Thermal insulated, cool to touch exterior.', img: '{{ "r3-r3dg107.webp" | asset_url }}', url: '/products/r3-insulated-double-wall-borosilicate-glass-270ml-r3dg107' },
-    'lemon-drop': { title: 'R3 Highball Tumbler 420ml', price: '$26', sub: 'High clarity everyday borosilicate tumbler.', img: '{{ "r3-r3tu128.webp" | asset_url }}', url: '/products/r3-highball-borosilicate-tumbler-glass-420ml-r3tu128' }
-  };
+  // Quiz answer keys -> live product handles (edit here to change recommendations)
+  const productData = {};
+  {%- assign qp = all_products['bubble-glass-cups'] -%}{%- if qp.id -%}
+  productData['cherry-bomb'] = { title: {{ qp.title | json }}, price: {{ qp.price | money | prepend: 'From ' | json }}, sub: {{ qp.metafields.custom.capacity.value | default: qp.type | json }}, img: {{ qp.featured_image | image_url: width: 600 | json }}, url: {{ qp.url | json }} };
+  {%- endif -%}
+  {%- assign qp = all_products['yellow-swirl-juice-glasses'] -%}{%- if qp.id -%}
+  productData['the-wobble'] = { title: {{ qp.title | json }}, price: {{ qp.price | money | prepend: 'From ' | json }}, sub: {{ qp.metafields.custom.capacity.value | default: qp.type | json }}, img: {{ qp.featured_image | image_url: width: 600 | json }}, url: {{ qp.url | json }} };
+  {%- endif -%}
+  {%- assign qp = all_products['heart-handle-glass-mugs-for-couples'] -%}{%- if qp.id -%}
+  productData['heart-eyes-mug'] = { title: {{ qp.title | json }}, price: {{ qp.price | money | prepend: 'From ' | json }}, sub: {{ qp.metafields.custom.capacity.value | default: qp.type | json }}, img: {{ qp.featured_image | image_url: width: 600 | json }}, url: {{ qp.url | json }} };
+  {%- endif -%}
+  {%- assign qp = all_products['colored-stem-wine-glasses'] -%}{%- if qp.id -%}
+  productData['starstruck-coupe'] = { title: {{ qp.title | json }}, price: {{ qp.price | money | prepend: 'From ' | json }}, sub: {{ qp.metafields.custom.capacity.value | default: qp.type | json }}, img: {{ qp.featured_image | image_url: width: 600 | json }}, url: {{ qp.url | json }} };
+  {%- endif -%}
+  {%- assign qp = all_products['ribbed-glass-coffee-mugs-with-ring-handle'] -%}{%- if qp.id -%}
+  productData['cortado-glasses-set'] = { title: {{ qp.title | json }}, price: {{ qp.price | money | prepend: 'From ' | json }}, sub: {{ qp.metafields.custom.capacity.value | default: qp.type | json }}, img: {{ qp.featured_image | image_url: width: 600 | json }}, url: {{ qp.url | json }} };
+  {%- endif -%}
+  {%- assign qp = all_products['double-wall-glass-cups'] -%}{%- if qp.id -%}
+  productData['lemon-drop'] = { title: {{ qp.title | json }}, price: {{ qp.price | money | prepend: 'From ' | json }}, sub: {{ qp.metafields.custom.capacity.value | default: qp.type | json }}, img: {{ qp.featured_image | image_url: width: 600 | json }}, url: {{ qp.url | json }} };
+  {%- endif -%}
+  {%- assign qp = all_products['colored-coupe-glasses'] -%}{%- if qp.id -%}
+  productData['crush-coupe'] = { title: {{ qp.title | json }}, price: {{ qp.price | money | prepend: 'From ' | json }}, sub: {{ qp.metafields.custom.capacity.value | default: qp.type | json }}, img: {{ qp.featured_image | image_url: width: 600 | json }}, url: {{ qp.url | json }} };
+  {%- endif -%}
+  {%- assign qp = all_products['colored-glass-espresso-mugs'] -%}{%- if qp.id -%}
+  productData['coffee-break-cup'] = { title: {{ qp.title | json }}, price: {{ qp.price | money | prepend: 'From ' | json }}, sub: {{ qp.metafields.custom.capacity.value | default: qp.type | json }}, img: {{ qp.featured_image | image_url: width: 600 | json }}, url: {{ qp.url | json }} };
+  {%- endif -%}
+  {%- assign qp = all_products['flower-handle-glass-mugs'] -%}{%- if qp.id -%}
+  productData['daisy-days'] = { title: {{ qp.title | json }}, price: {{ qp.price | money | prepend: 'From ' | json }}, sub: {{ qp.metafields.custom.capacity.value | default: qp.type | json }}, img: {{ qp.featured_image | image_url: width: 600 | json }}, url: {{ qp.url | json }} };
+  {%- endif -%}
+  {%- assign qp = all_products['smiley-face-glass-coffee-mugs'] -%}{%- if qp.id -%}
+  productData['cloud-nine-mug'] = { title: {{ qp.title | json }}, price: {{ qp.price | money | prepend: 'From ' | json }}, sub: {{ qp.metafields.custom.capacity.value | default: qp.type | json }}, img: {{ qp.featured_image | image_url: width: 600 | json }}, url: {{ qp.url | json }} };
+  {%- endif -%}
+  {%- assign qp = all_products['colored-stem-champagne-flutes'] -%}{%- if qp.id -%}
+  productData['after-hours-rocks'] = { title: {{ qp.title | json }}, price: {{ qp.price | money | prepend: 'From ' | json }}, sub: {{ qp.metafields.custom.capacity.value | default: qp.type | json }}, img: {{ qp.featured_image | image_url: width: 600 | json }}, url: {{ qp.url | json }} };
+  {%- endif -%}
 
   box.querySelectorAll('.quiz-opt').forEach(function(btn) {
     btn.addEventListener('click', function() {
@@ -143,7 +170,7 @@ document.addEventListener('DOMContentLoaded', function() {
         bar.style.width = '100%';
         resCard.style.display = 'block';
 
-        let topHandle = 'cherry-bomb';
+        let topHandle = Object.keys(productData)[0];
         let topScore = -1;
         for (const [handle, score] of Object.entries(scores)) {
           if (score > topScore && productData[handle]) {
@@ -153,6 +180,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }
 
         const win = productData[topHandle];
+        if (!win) return;
         resImg.src = win.img;
         resTitle.textContent = win.title;
         resSub.textContent = win.sub;
