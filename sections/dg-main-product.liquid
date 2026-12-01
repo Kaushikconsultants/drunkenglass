@@ -50,7 +50,7 @@
         <h1 class="pdp-name">{{ product.title }}</h1>
         {% if mf.capacity.value != blank %}
           <p class="pdp-line" style="color:var(--muted);font-size:15px;margin:4px 0 0">
-            {{ mf.capacity.value }} each{% if mf.height.value != blank %} · {{ mf.height.value | split: ' (' | first }} tall{% endif %} · Sold in {{ mf.set_sizes.value | default: 'sets' | downcase }}
+            {{ mf.capacity.value }} each{% if mf.height.value != blank %} · {{ mf.height.value | split: ' (' | first }} tall{% endif %}
           </p>
         {% endif %}
       </div>
@@ -62,7 +62,7 @@
           <span class="strike" id="dgPriceCompare" style="color:var(--muted);text-decoration:line-through;font-size:20px;{% unless cur.compare_at_price > cur.price %}display:none{% endunless %}">{{ cur.compare_at_price | money }}</span>
           <span class="mono" id="dgPerGlass" style="font-size:14px;color:var(--muted)"></span>
         </div>
-        <p class="tax" style="margin-top:4px;font-size:13px;color:var(--muted)">Taxes and shipping calculated at checkout · Free US shipping over $75</p>
+        <p class="tax pdp-tax" style="margin-top:4px;font-size:13px;color:var(--muted)">Taxes and shipping calculated at checkout · Free US shipping over $75</p>
       </div>
 
       <form action="{{ routes.cart_add_url }}" method="post" enctype="multipart/form-data" id="dgAddToCartForm" class="pdp-form">
