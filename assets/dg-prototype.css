@@ -1279,3 +1279,31 @@ aside.drawer.open,.dg-drawer.open,.drawer.open{transform:none}
   #dg-gifting-tiles .pcard p{display:none}
   #dg-quiz .quiz-opt small{display:none}
 }
+
+/* FIT-TO-SCREEN pass 3 */
+#dg-main-product .pdp-grid{padding:0!important}
+.page-head{margin-bottom:clamp(12px,2svh,28px)!important}
+.page-head .h2,.page-head h1{font-size:clamp(30px,min(4.4vw,7svh),58px)}
+#dgGiftTabs{margin-bottom:clamp(12px,2svh,28px)!important}
+.quiz-r{min-height:0;gap:clamp(10px,1.8svh,18px)}
+@media (max-width:760px){
+  /* swipe rows instead of tall stacks */
+  [id^="dg-related"] .grid-4,
+  #tab-host > div{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px!important;scrollbar-width:none;padding-bottom:6px}
+  [id^="dg-related"] .grid-4 > .pcard,
+  #tab-host > div > .pcard{flex:0 0 62%;scroll-snap-align:start}
+  [id^="dg-related"] .pmedia{max-height:none!important}
+  #tab-host .pmedia{max-height:40svh!important}
+  .rail .pmedia{max-height:32svh!important}
+  .rail .pinfo{padding:10px}
+  .quiz-l{padding:16px;gap:8px}
+  .quiz-r{padding:14px}
+  .quiz-opt{padding:10px 12px!important}
+}
+@media (max-width:760px) and (max-height:760px){
+  .pdp-gallery .g-main{height:28svh}
+  .pdp-line{display:none}
+  .rail .pmedia{max-height:26svh!important}
+  #dg-quiz .h2{font-size:28px}
+  #dg-quiz .sub{display:none}
+}
