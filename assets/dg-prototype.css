@@ -1486,3 +1486,10 @@ body .pmedia .pcard-img,body .rail .pmedia img,body .pcard .pmedia img{object-fi
   #dg-build-a-set-teaser .set-banner > div:last-child{max-width:min(100%,calc((100svh - var(--chrome) - 400px) / 1.25))!important}
   #dg-build-a-set-teaser .sub{display:none}
 }
+:root{--card-max-gift:calc((100svh - var(--chrome) - 580px) * .8)}
+@media (max-width:760px){
+  :root{--card-max-gift:calc((100svh - var(--chrome) - 470px) * .8)}
+  #dg-product-rail .sub{display:none}
+  #dg-product-rail .pmeta,#dg-product-rail .pfoot > span{display:none!important}
+  #dg-product-rail .pinfo{gap:4px}
+}
