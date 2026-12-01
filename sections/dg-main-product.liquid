@@ -19,8 +19,8 @@
 
   <div class="pdp-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:clamp(24px,5vw,56px);align-items:start">
     <!-- Left: Gallery -->
-    <div class="gallery" id="dgGallery">
-      <div class="g-main" style="background:#f8fac4;border:2px solid var(--ink);border-radius:var(--r);box-shadow:var(--sh);aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative">
+    <div class="gallery pdp-gallery" id="dgGallery">
+      <div class="g-main" style="background:#f8fac4;border:2px solid var(--ink);border-radius:var(--r);box-shadow:var(--sh);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative">
         {%- assign main_img = cur.featured_image | default: product.featured_image -%}
         {% if main_img %}
           <img id="dgMainImg" src="{{ main_img | image_url: width: 1000 }}" alt="{{ main_img.alt | default: product.title | escape }}" width="800" height="1000" style="width:100%;height:100%;object-fit:cover" fetchpriority="high">
@@ -30,39 +30,24 @@
       </div>
 
       {% if product.images.size > 1 %}
-        <div class="g-thumbs" style="display:flex;gap:10px;margin-top:14px;overflow-x:auto;padding-bottom:4px">
+        <div class="g-thumbs">
           {% for img in product.images %}
-            <button class="g-thumb {% if img.id == main_img.id %}on{% endif %}" type="button" style="flex:0 0 auto;border:2px solid {% if img.id == main_img.id %}var(--ink){% else %}var(--rule){% endif %};border-radius:var(--r);padding:3px;background:#fff;width:72px;height:90px;cursor:pointer" data-img="{{ img | image_url: width: 1000 }}" data-alt="{{ img.alt | escape }}" aria-label="Show image {{ forloop.index }}">
+            <button class="g-thumb {% if img.id == main_img.id %}on{% endif %}" type="button" style="border-color:{% if img.id == main_img.id %}var(--ink){% else %}var(--rule){% endif %}" data-img="{{ img | image_url: width: 1000 }}" data-alt="{{ img.alt | escape }}" aria-label="Show image {{ forloop.index }}">
               <img src="{{ img | image_url: width: 160 }}" alt="" width="64" height="80" loading="lazy" style="object-fit:cover;height:100%;width:100%;border-radius:4px">
             </button>
           {% endfor %}
         </div>
       {% endif %}
 
-      <!-- Benefit badges (claims limited to what the launch sheet confirms) -->
-      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:20px">
-        {%- assign badges = 'Hot + Cold Drinks|Heat-resistant borosilicate glass;Dishwasher Safe|Microwave safe too;Handmade|Every piece is a little different;Breakage Covered|Arrived broken? We replace it' | split: ';' -%}
-        {%- assign icons = '☕🧊,🧼,✋,🛡️' | split: ',' -%}
-        {% for b in badges %}
-          {%- assign parts = b | split: '|' -%}
-          <div style="background:#fff;border:1.5px solid var(--ink);border-radius:var(--r);padding:12px;display:flex;align-items:center;gap:10px">
-            <span style="font-size:22px;flex-shrink:0">{{ icons[forloop.index0] }}</span>
-            <div style="min-width:0">
-              <b style="font-size:12.5px;display:block;line-height:1.2">{{ parts[0] }}</b>
-              <span style="font-size:11px;color:var(--muted)">{{ parts[1] }}</span>
-            </div>
-          </div>
-        {% endfor %}
-      </div>
     </div>
 
     <!-- Right: Buy column -->
-    <div class="pdp-info" style="display:flex;flex-direction:column;gap:20px">
+    <div class="pdp-info">
       <div>
         <span class="chip" style="height:28px;padding:0 12px;font-size:12px;margin-bottom:8px;font-weight:700;display:inline-block">
           {{ product.vendor | default: 'Drunken Glass' }} · {{ product.type | default: 'Glassware' }}
         </span>
-        <h1 class="pdp-name" style="font:700 clamp(28px,3.8vw,44px)/1.1 var(--f-head);margin:8px 0;letter-spacing:-0.02em">{{ product.title }}</h1>
+        <h1 class="pdp-name">{{ product.title }}</h1>
         {% if mf.capacity.value != blank %}
           <p class="pdp-line" style="color:var(--muted);font-size:15px;margin:4px 0 0">
             {{ mf.capacity.value }} each{% if mf.height.value != blank %} · {{ mf.height.value | split: ' (' | first }} tall{% endif %} · Sold in {{ mf.set_sizes.value | default: 'sets' | downcase }}
@@ -73,14 +58,14 @@
       <!-- Price -->
       <div>
         <div class="pdp-price" style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap">
-          <span class="price" id="dgPriceMain" style="font-size:38px;font-weight:700;color:var(--ink)">{{ cur.price | money }}</span>
+          <span class="price" id="dgPriceMain">{{ cur.price | money }}</span>
           <span class="strike" id="dgPriceCompare" style="color:var(--muted);text-decoration:line-through;font-size:20px;{% unless cur.compare_at_price > cur.price %}display:none{% endunless %}">{{ cur.compare_at_price | money }}</span>
           <span class="mono" id="dgPerGlass" style="font-size:14px;color:var(--muted)"></span>
         </div>
         <p class="tax" style="margin-top:4px;font-size:13px;color:var(--muted)">Taxes and shipping calculated at checkout · Free US shipping over $75</p>
       </div>
 
-      <form action="/cart/add" method="post" enctype="multipart/form-data" id="dgAddToCartForm" style="display:flex;flex-direction:column;gap:18px">
+      <form action="{{ routes.cart_add_url }}" method="post" enctype="multipart/form-data" id="dgAddToCartForm" class="pdp-form">
         <input type="hidden" name="id" id="dgVariantId" value="{{ cur.id }}">
         <input type="hidden" name="quantity" value="1">
 
@@ -126,10 +111,16 @@
         </div>
         <p style="margin:0;font-size:12px;color:var(--muted)">SKU: <span id="dgSku">{{ cur.sku }}</span></p>
       </form>
+        <ul class="pdp-badges" role="list">
+          <li><span aria-hidden="true">☕🧊</span>Hot + Cold</li>
+          <li><span aria-hidden="true">🧼</span>Dishwasher Safe</li>
+          <li><span aria-hidden="true">✋</span>Handmade</li>
+          <li><span aria-hidden="true">🛡️</span>Breakage Covered</li>
+        </ul>
 
       <div class="pdp-accordion-group" style="display:flex;flex-direction:column;gap:12px;margin-top:4px">
         {% if product.description != blank %}
-          <details class="pdp-acc" open style="background:#fff;border:2px solid var(--ink);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden">
+          <details class="pdp-acc" style="background:#fff;border:2px solid var(--ink);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden">
             <summary style="padding:16px;font:700 15px var(--f-head);cursor:pointer;display:flex;justify-content:space-between;align-items:center;background:var(--cloud);user-select:none">
               <span>✨ About This Set</span><span class="acc-icon" style="font-size:18px;font-weight:700">▾</span>
             </summary>
